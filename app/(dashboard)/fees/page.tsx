@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Plus, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/shared/page-header'
+import { EmptyState } from '@/components/shared/empty-state'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FeeCategoryCard } from '@/components/fees/fee-category-card'
@@ -13,6 +14,8 @@ import { ReconciliationChart } from '@/components/fees/reconciliation-chart'
 import { TransactionLog } from '@/components/fees/transaction-log'
 import { useFeeStore } from '@/lib/store/use-fee-store'
 import { useDefaulterStore } from '@/lib/store/use-defaulter-store'
+import { useFilterStore } from '@/lib/store/use-filter-store'
+import { studentsInScope } from '@/lib/selectors/overview-stats'
 import { transactions } from '@/lib/mock-data'
 import type { FeeCategory } from '@/lib/types'
 
@@ -20,8 +23,25 @@ export default function FeeManagementPage() {
   const feeCategories = useFeeStore((state) => state.feeCategories)
   const deleteFee = useFeeStore((state) => state.deleteFee)
   const defaulters = useDefaulterStore((state) => state.defaulters)
+  const schoolId = useFilterStore((state) => state.schoolId)
+  const classId = useFilterStore((state) => state.classId)
   const [modalOpen, setModalOpen] = useState(false)
   const [editingFee, setEditingFee] = useState<FeeCategory | null>(null)
+
+  // Global School/Class filters slice the per-student views (Defaulter Board,
+  // Reconciliation). Fee categories are not per-student, so that tab is unscoped.
+  const scopedStudentIds = useMemo(
+    () => new Set(studentsInScope(schoolId, classId).map((student) => student.id)),
+    [schoolId, classId]
+  )
+  const scopedDefaulters = useMemo(
+    () => defaulters.filter((defaulter) => scopedStudentIds.has(defaulter.studentId)),
+    [defaulters, scopedStudentIds]
+  )
+  const scopedTransactions = useMemo(
+    () => transactions.filter((txn) => scopedStudentIds.has(txn.studentId)),
+    [scopedStudentIds]
+  )
 
   function openCreateModal() {
     setEditingFee(null)
@@ -58,21 +78,29 @@ export default function FeeManagementPage() {
         </TabsList>
 
         <TabsContent value="categories" className="mt-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {feeCategories.map((fee) => (
-              <FeeCategoryCard key={fee.id} fee={fee} onEdit={() => openEditModal(fee)} onDelete={() => handleDelete(fee)} />
-            ))}
-          </div>
+          {feeCategories.length === 0 ? (
+            <EmptyState
+              title="No fee categories yet"
+              description="Use “Add Fee” to create your first fee category."
+              icon={Wallet}
+            />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {feeCategories.map((fee) => (
+                <FeeCategoryCard key={fee.id} fee={fee} onEdit={() => openEditModal(fee)} onDelete={() => handleDelete(fee)} />
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="defaulters" className="mt-4">
-          <DefaulterBoard defaulters={defaulters} />
+          <DefaulterBoard defaulters={scopedDefaulters} />
         </TabsContent>
 
         <TabsContent value="reconciliation" className="mt-4 space-y-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr]">
-            <ReconciliationChart transactions={transactions} />
-            <TransactionLog transactions={transactions} />
+            <ReconciliationChart transactions={scopedTransactions} />
+            <TransactionLog transactions={scopedTransactions} />
           </div>
         </TabsContent>
       </Tabs>

@@ -1,4 +1,5 @@
 import { transactions, defaulters, alerts, attendanceSummary, students as allStudents } from '@/lib/mock-data'
+import type { Alert } from '@/lib/mock-data/alerts'
 import type { Student } from '@/lib/types'
 
 export interface OverviewStats {
@@ -14,7 +15,15 @@ export function studentsInScope(schoolId: string, classId: string | null): Stude
   )
 }
 
-export function computeOverviewStats(scopedStudents: Student[]): OverviewStats {
+/**
+ * `activeAlerts` defaults to the full seed list, but callers pass the alerts that are
+ * still undismissed (see `useAlertStore`) so the "Active Alerts" stat card matches the
+ * alert strip.
+ */
+export function computeOverviewStats(
+  scopedStudents: Student[],
+  activeAlerts: Alert[] = alerts
+): OverviewStats {
   const scopedStudentIds = new Set(scopedStudents.map((student) => student.id))
   const scopedTransactions = transactions.filter((txn) => scopedStudentIds.has(txn.studentId))
   const scopedDefaulters = defaulters.filter((defaulter) => scopedStudentIds.has(defaulter.studentId))
@@ -23,6 +32,6 @@ export function computeOverviewStats(scopedStudents: Student[]): OverviewStats {
     revenueMTD: scopedTransactions.reduce((sum, txn) => sum + txn.amount, 0),
     pendingFees: scopedDefaulters.reduce((sum, defaulter) => sum + defaulter.amountDue, 0),
     attendancePercent: attendanceSummary.overallPercent,
-    activeAlertsCount: alerts.length,
+    activeAlertsCount: activeAlerts.length,
   }
 }

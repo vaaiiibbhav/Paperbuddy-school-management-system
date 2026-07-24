@@ -1,8 +1,10 @@
 'use client'
 
 import { useState } from 'react'
+import { ReceiptText } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { StatusBadge } from '@/components/shared/status-badge'
+import { EmptyState } from '@/components/shared/empty-state'
 import { Button } from '@/components/ui/button'
 import { students } from '@/lib/mock-data'
 import { formatCurrency, formatDate } from '@/lib/format'
@@ -17,6 +19,16 @@ interface TransactionLogProps {
 
 export function TransactionLog({ transactions }: TransactionLogProps) {
   const [selected, setSelected] = useState<Transaction | null>(null)
+
+  if (transactions.length === 0) {
+    return (
+      <EmptyState
+        title="No transactions for this selection"
+        description="Try a different school or class in the filters above."
+        icon={ReceiptText}
+      />
+    )
+  }
 
   return (
     <>

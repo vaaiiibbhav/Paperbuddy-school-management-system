@@ -7,14 +7,17 @@ import { StatCard } from '@/components/overview/stat-card'
 import { QuickNavCard } from '@/components/overview/quick-nav-card'
 import { alerts } from '@/lib/mock-data'
 import { useFilterStore } from '@/lib/store/use-filter-store'
+import { useAlertStore, visibleAlerts } from '@/lib/store/use-alert-store'
 import { computeOverviewStats, studentsInScope } from '@/lib/selectors/overview-stats'
 import { formatCurrency } from '@/lib/format'
 
 export default function OverviewPage() {
   const schoolId = useFilterStore((state) => state.schoolId)
   const classId = useFilterStore((state) => state.classId)
+  const dismissedIds = useAlertStore((state) => state.dismissedIds)
   const scopedStudents = studentsInScope(schoolId, classId)
-  const stats = computeOverviewStats(scopedStudents)
+  const activeAlerts = visibleAlerts(alerts, dismissedIds)
+  const stats = computeOverviewStats(scopedStudents, activeAlerts)
 
   return (
     <div>
