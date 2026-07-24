@@ -3,13 +3,14 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'motion/react'
-import { Bell, ChevronsLeft, ChevronsRight, Menu } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { navItems } from './nav-items'
 import { useUIStore } from '@/lib/store/use-ui-store'
+import { AIInsightsPanel } from './ai-insights-panel'
 
 function SidebarContent({ collapsed }: { collapsed: boolean }) {
   const pathname = usePathname()
@@ -52,15 +53,7 @@ function SidebarContent({ collapsed }: { collapsed: boolean }) {
       </nav>
 
       <div className="border-t border-white/10 px-3 py-4">
-        <div
-          className={cn(
-            'flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2.5 text-sm text-slate-300',
-            collapsed && 'justify-center'
-          )}
-        >
-          <Bell className="h-4 w-4 text-cyan-400" />
-          {!collapsed && <span>AI Insights</span>}
-        </div>
+        <AIInsightsPanel collapsed={collapsed} />
       </div>
     </div>
   )
