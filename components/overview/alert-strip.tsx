@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useAlertStore, visibleAlerts } from '@/lib/store/use-alert-store'
 import type { Alert } from '@/lib/mock-data/alerts'
 
 interface AlertStripProps {
@@ -11,8 +11,11 @@ interface AlertStripProps {
 }
 
 export function AlertStrip({ alerts }: AlertStripProps) {
-  const [dismissed, setDismissed] = useState<string[]>([])
-  const visible = alerts.filter((alert) => !dismissed.includes(alert.id))
+  // Dismissals live in a shared store so the Overview "Active Alerts" stat card
+  // stays in sync with what is actually still showing in this strip.
+  const dismissedIds = useAlertStore((state) => state.dismissedIds)
+  const dismissAlert = useAlertStore((state) => state.dismissAlert)
+  const visible = visibleAlerts(alerts, dismissedIds)
 
   if (visible.length === 0) return null
 
@@ -36,7 +39,11 @@ export function AlertStrip({ alerts }: AlertStripProps) {
               <AlertTriangle className="h-4 w-4 shrink-0" />
               {alert.message}
             </span>
-            <button onClick={() => setDismissed((prev) => [...prev, alert.id])} className="opacity-70 hover:opacity-100">
+            <button
+              aria-label={`Dismiss alert: ${alert.message}`}
+              onClick={() => dismissAlert(alert.id)}
+              className="opacity-70 hover:opacity-100"
+            >
               <X className="h-4 w-4" />
             </button>
           </motion.div>

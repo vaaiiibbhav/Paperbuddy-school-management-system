@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { GlobalFilters } from './global-filters'
+import { MobileSidebarTrigger } from './sidebar'
 import { navItems } from './nav-items'
 import { useUIStore } from '@/lib/store/use-ui-store'
 
@@ -16,7 +17,10 @@ export function Topbar() {
 
   return (
     <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0B0F19]/60 px-4 py-3 backdrop-blur-xl md:px-6">
-      <h1 className="text-base font-semibold text-slate-100 md:text-lg">{currentPage}</h1>
+      <div className="flex min-w-0 items-center gap-2">
+        <MobileSidebarTrigger />
+        <h1 className="truncate text-base font-semibold text-slate-100 md:text-lg">{currentPage}</h1>
+      </div>
 
       <div className="hidden items-center gap-2 md:flex">
         <GlobalFilters />

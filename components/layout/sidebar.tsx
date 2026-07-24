@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { motion } from 'motion/react'
 import { ChevronsLeft, ChevronsRight, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { navItems } from './nav-items'
@@ -59,40 +59,46 @@ function SidebarContent({ collapsed }: { collapsed: boolean }) {
   )
 }
 
+/**
+ * The off-canvas mobile navigation. Rendered inside the Topbar's left slot (not as a
+ * sibling of the desktop rail) so the hamburger sits inline with the page title instead
+ * of becoming a full-height flex column beside the whole page below the `lg` breakpoint.
+ */
+export function MobileSidebarTrigger() {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" className="shrink-0 text-slate-400 hover:text-slate-100 lg:hidden">
+          <Menu className="h-5 w-5" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-[260px] border-white/10 bg-[#0B0F19] p-0">
+        <SheetTitle className="sr-only">Navigation</SheetTitle>
+        <SidebarContent collapsed={false} />
+      </SheetContent>
+    </Sheet>
+  )
+}
+
 export function Sidebar() {
   const collapsed = useUIStore((state) => state.sidebarCollapsed)
   const toggleSidebar = useUIStore((state) => state.toggleSidebar)
 
   return (
-    <>
-      <div className="lg:hidden">
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="m-2">
-              <Menu className="h-5 w-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-[260px] border-white/10 bg-[#0B0F19] p-0">
-            <SidebarContent collapsed={false} />
-          </SheetContent>
-        </Sheet>
-      </div>
-
-      <motion.aside
-        animate={{ width: collapsed ? 72 : 260 }}
-        transition={{ duration: 0.2, ease: 'easeInOut' }}
-        className="relative hidden shrink-0 border-r border-white/10 bg-[#0B0F19]/80 backdrop-blur-xl lg:block"
+    <motion.aside
+      animate={{ width: collapsed ? 72 : 260 }}
+      transition={{ duration: 0.2, ease: 'easeInOut' }}
+      className="relative hidden shrink-0 border-r border-white/10 bg-[#0B0F19]/80 backdrop-blur-xl lg:block"
+    >
+      <SidebarContent collapsed={collapsed} />
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={toggleSidebar}
+        className="absolute -right-3 top-6 h-6 w-6 rounded-full border border-white/10 bg-[#0B0F19] text-slate-400 hover:text-slate-100"
       >
-        <SidebarContent collapsed={collapsed} />
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleSidebar}
-          className="absolute -right-3 top-6 h-6 w-6 rounded-full border border-white/10 bg-[#0B0F19] text-slate-400 hover:text-slate-100"
-        >
-          {collapsed ? <ChevronsRight className="h-3.5 w-3.5" /> : <ChevronsLeft className="h-3.5 w-3.5" />}
-        </Button>
-      </motion.aside>
-    </>
+        {collapsed ? <ChevronsRight className="h-3.5 w-3.5" /> : <ChevronsLeft className="h-3.5 w-3.5" />}
+      </Button>
+    </motion.aside>
   )
 }
