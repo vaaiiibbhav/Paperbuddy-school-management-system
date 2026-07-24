@@ -9,8 +9,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FeeCategoryCard } from '@/components/fees/fee-category-card'
 import { FeeCrudModal } from '@/components/fees/fee-crud-modal'
 import { DefaulterBoard } from '@/components/fees/defaulter-board'
+import { ReconciliationChart } from '@/components/fees/reconciliation-chart'
+import { TransactionLog } from '@/components/fees/transaction-log'
 import { useFeeStore } from '@/lib/store/use-fee-store'
 import { useDefaulterStore } from '@/lib/store/use-defaulter-store'
+import { transactions } from '@/lib/mock-data'
 import type { FeeCategory } from '@/lib/types'
 
 export default function FeeManagementPage() {
@@ -64,6 +67,13 @@ export default function FeeManagementPage() {
 
         <TabsContent value="defaulters" className="mt-4">
           <DefaulterBoard defaulters={defaulters} />
+        </TabsContent>
+
+        <TabsContent value="reconciliation" className="mt-4 space-y-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr]">
+            <ReconciliationChart transactions={transactions} />
+            <TransactionLog transactions={transactions} />
+          </div>
         </TabsContent>
       </Tabs>
 
