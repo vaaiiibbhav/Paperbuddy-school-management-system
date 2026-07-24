@@ -8,12 +8,15 @@ import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FeeCategoryCard } from '@/components/fees/fee-category-card'
 import { FeeCrudModal } from '@/components/fees/fee-crud-modal'
+import { DefaulterBoard } from '@/components/fees/defaulter-board'
 import { useFeeStore } from '@/lib/store/use-fee-store'
+import { useDefaulterStore } from '@/lib/store/use-defaulter-store'
 import type { FeeCategory } from '@/lib/types'
 
 export default function FeeManagementPage() {
   const feeCategories = useFeeStore((state) => state.feeCategories)
   const deleteFee = useFeeStore((state) => state.deleteFee)
+  const defaulters = useDefaulterStore((state) => state.defaulters)
   const [modalOpen, setModalOpen] = useState(false)
   const [editingFee, setEditingFee] = useState<FeeCategory | null>(null)
 
@@ -57,6 +60,10 @@ export default function FeeManagementPage() {
               <FeeCategoryCard key={fee.id} fee={fee} onEdit={() => openEditModal(fee)} onDelete={() => handleDelete(fee)} />
             ))}
           </div>
+        </TabsContent>
+
+        <TabsContent value="defaulters" className="mt-4">
+          <DefaulterBoard defaulters={defaulters} />
         </TabsContent>
       </Tabs>
 
