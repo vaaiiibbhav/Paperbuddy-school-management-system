@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -41,23 +41,31 @@ export function FeeCrudModal({ open, onOpenChange, fee }: FeeCrudModalProps) {
   const updateFee = useFeeStore((state) => state.updateFee)
   const [form, setForm] = useState<FormState>(EMPTY_FORM)
   const [error, setError] = useState<string | null>(null)
+  // Track the previous `open` value so we can (re)initialize form state the
+  // moment the modal transitions to open, without doing it in an Effect.
+  // This mirrors React's recommended "adjusting state during render" pattern
+  // for cases where an Effect would otherwise just re-derive state from props.
+  const [prevOpen, setPrevOpen] = useState(open)
 
-  useEffect(() => {
-    if (fee) {
-      setForm({
-        name: fee.name,
-        type: fee.type,
-        amount: String(fee.amount),
-        appliesTo: fee.appliesTo,
-        discountPercent: fee.discountPercent ? String(fee.discountPercent) : '',
-        penaltyPercent: fee.penaltyPercent ? String(fee.penaltyPercent) : '',
-        dueDate: fee.dueDate,
-      })
-    } else {
-      setForm(EMPTY_FORM)
+  if (open !== prevOpen) {
+    setPrevOpen(open)
+    if (open) {
+      setForm(
+        fee
+          ? {
+              name: fee.name,
+              type: fee.type,
+              amount: String(fee.amount),
+              appliesTo: fee.appliesTo,
+              discountPercent: fee.discountPercent ? String(fee.discountPercent) : '',
+              penaltyPercent: fee.penaltyPercent ? String(fee.penaltyPercent) : '',
+              dueDate: fee.dueDate,
+            }
+          : EMPTY_FORM
+      )
+      setError(null)
     }
-    setError(null)
-  }, [fee, open])
+  }
 
   function handleSubmit() {
     if (!form.name.trim() || !form.amount || Number(form.amount) <= 0) {
