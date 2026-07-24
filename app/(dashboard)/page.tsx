@@ -1,12 +1,40 @@
-import { PlaceholderView } from '@/components/shared/placeholder-view'
-import { LayoutDashboard } from 'lucide-react'
+'use client'
+
+import { Wallet, AlertCircle, Percent, Bell, CalendarCheck, GraduationCap } from 'lucide-react'
+import { PageHeader } from '@/components/shared/page-header'
+import { AlertStrip } from '@/components/overview/alert-strip'
+import { StatCard } from '@/components/overview/stat-card'
+import { QuickNavCard } from '@/components/overview/quick-nav-card'
+import { alerts } from '@/lib/mock-data'
+import { useFilterStore } from '@/lib/store/use-filter-store'
+import { computeOverviewStats, studentsInScope } from '@/lib/selectors/overview-stats'
+import { formatCurrency } from '@/lib/format'
 
 export default function OverviewPage() {
+  const schoolId = useFilterStore((state) => state.schoolId)
+  const classId = useFilterStore((state) => state.classId)
+  const scopedStudents = studentsInScope(schoolId, classId)
+  const stats = computeOverviewStats(scopedStudents)
+
   return (
-    <PlaceholderView
-      title="Overview dashboard"
-      description="Key stats and quick navigation are coming in the next build pass."
-      icon={LayoutDashboard}
-    />
+    <div>
+      <PageHeader title="Overview" description="Snapshot of fees, attendance, and alerts across your school." />
+      <AlertStrip alerts={alerts} />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Total Revenue MTD" value={stats.revenueMTD} icon={Wallet} glow="emerald" format={formatCurrency} />
+        <StatCard label="Total Pending Fees" value={stats.pendingFees} icon={AlertCircle} glow="amber" format={formatCurrency} />
+        <StatCard label="Overall Attendance %" value={stats.attendancePercent} icon={Percent} glow="cyan" format={(v) => `${v.toFixed(1)}%`} />
+        <StatCard label="Active Alerts" value={stats.activeAlertsCount} icon={Bell} glow="rose" />
+      </div>
+
+      <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-400">Quick Navigation</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <QuickNavCard href="/fees" title="Fee Management" description="Manage fee categories, defaulters, and reconciliation." icon={Wallet} />
+        <QuickNavCard href="/attendance" title="Attendance" description="Track attendance trends and send alerts." icon={CalendarCheck} />
+        <QuickNavCard href="/academics" title="Academic Performance" description="Review scores and generate report cards." icon={GraduationCap} />
+        <QuickNavCard href="/fees" title="Defaulter Board" description="Jump straight to overdue fee tracking." icon={AlertCircle} />
+      </div>
+    </div>
   )
 }
