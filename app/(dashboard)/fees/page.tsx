@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Plus, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/shared/page-header'
@@ -22,6 +22,7 @@ import type { FeeCategory } from '@/lib/types'
 export default function FeeManagementPage() {
   const feeCategories = useFeeStore((state) => state.feeCategories)
   const deleteFee = useFeeStore((state) => state.deleteFee)
+  const loadFees = useFeeStore((state) => state.loadFees)
   const defaulters = useDefaulterStore((state) => state.defaulters)
   const schoolId = useFilterStore((state) => state.schoolId)
   const classId = useFilterStore((state) => state.classId)
@@ -45,6 +46,10 @@ export default function FeeManagementPage() {
     [scopedStudentIds]
   )
 
+  useEffect(() => {
+    loadFees()
+  }, [loadFees])
+
   function openCreateModal() {
     setEditingFee(null)
     setModalOpen(true)
@@ -55,9 +60,13 @@ export default function FeeManagementPage() {
     setModalOpen(true)
   }
 
-  function handleDelete(fee: FeeCategory) {
-    deleteFee(fee.id)
-    toast.success(`${fee.name} deleted`)
+  async function handleDelete(fee: FeeCategory) {
+    try {
+      await deleteFee(fee.id)
+      toast.success(`${fee.name} deleted`)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Something went wrong')
+    }
   }
 
   return (
