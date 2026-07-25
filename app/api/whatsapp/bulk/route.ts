@@ -1,8 +1,13 @@
 import { createServiceClient } from '@/lib/supabase/service-client'
 import { sendAndLog } from '../send-and-log'
+import { parseRequestJson, toRouteError, toRouteErrorFromUnknown } from '@/lib/api/route-error'
 
 export async function POST(request: Request) {
-  const body = await request.json()
+  const parsed = await parseRequestJson(request)
+  if (!parsed.ok) {
+    return Response.json({ error: 'Invalid request body.' }, { status: 400 })
+  }
+  const body = parsed.data
 
   if (!Array.isArray(body.studentIds) || body.studentIds.length === 0 || !body.messageType) {
     return Response.json({ error: 'studentIds (non-empty array) and messageType are required.' }, { status: 400 })
@@ -14,7 +19,10 @@ export async function POST(request: Request) {
     .select('id, name, guardian_contact')
     .in('id', body.studentIds)
 
-  if (studentsError) return Response.json({ error: studentsError.message }, { status: 500 })
+  if (studentsError) {
+    const { body: errorBody, status } = toRouteError(studentsError)
+    return Response.json(errorBody, { status })
+  }
 
   try {
     const logs = []
@@ -23,6 +31,7 @@ export async function POST(request: Request) {
     }
     return Response.json({ sent: logs.length, logs }, { status: 201 })
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : 'Bulk send failed.' }, { status: 500 })
+    const { body: errorBody, status } = toRouteErrorFromUnknown(error, 'Bulk send failed.')
+    return Response.json(errorBody, { status })
   }
 }

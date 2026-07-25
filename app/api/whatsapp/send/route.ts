@@ -1,8 +1,13 @@
 import { createServiceClient } from '@/lib/supabase/service-client'
 import { sendAndLog } from '../send-and-log'
+import { parseRequestJson, toRouteErrorFromUnknown } from '@/lib/api/route-error'
 
 export async function POST(request: Request) {
-  const body = await request.json()
+  const parsed = await parseRequestJson(request)
+  if (!parsed.ok) {
+    return Response.json({ error: 'Invalid request body.' }, { status: 400 })
+  }
+  const body = parsed.data
 
   if (!body.studentId || !body.messageType) {
     return Response.json({ error: 'studentId and messageType are required.' }, { status: 400 })
@@ -23,6 +28,7 @@ export async function POST(request: Request) {
     const log = await sendAndLog(supabase, student, body.messageType)
     return Response.json(log, { status: 201 })
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : 'Send failed.' }, { status: 500 })
+    const { body: errorBody, status } = toRouteErrorFromUnknown(error, 'Send failed.')
+    return Response.json(errorBody, { status })
   }
 }

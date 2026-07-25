@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { fetchJson } from '@/lib/api/fetch-json'
 import type { School, SchoolClass, Student, Transaction } from '@/lib/types'
 
 interface ReferenceDataState {
@@ -9,15 +10,6 @@ interface ReferenceDataState {
   status: 'idle' | 'loading' | 'error' | 'ready'
   error: string | null
   loadReferenceData: () => Promise<void>
-}
-
-async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url)
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({}))
-    throw new Error(body.error ?? `Request to ${url} failed with status ${response.status}`)
-  }
-  return response.json()
 }
 
 export const useReferenceDataStore = create<ReferenceDataState>((set) => ({

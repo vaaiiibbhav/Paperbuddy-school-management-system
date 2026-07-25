@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { Wallet, AlertCircle, Percent, Bell, CalendarCheck, GraduationCap } from 'lucide-react'
+import { toast } from 'sonner'
 import { PageHeader } from '@/components/shared/page-header'
 import { AlertStrip } from '@/components/overview/alert-strip'
 import { StatCard } from '@/components/overview/stat-card'
@@ -28,8 +29,9 @@ export default function OverviewPage() {
   const stats = computeOverviewStats(scopedStudents, transactions, defaulters, activeAlerts)
 
   useEffect(() => {
-    loadDefaulters()
-    loadAlerts()
+    Promise.all([loadDefaulters(), loadAlerts()]).catch((err) => {
+      toast.error(err instanceof Error ? err.message : 'Failed to load dashboard data')
+    })
   }, [loadDefaulters, loadAlerts])
 
   return (

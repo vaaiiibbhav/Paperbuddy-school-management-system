@@ -1,9 +1,14 @@
 import { createServiceClient } from '@/lib/supabase/service-client'
 import { toFeeCategory } from '../mapper'
+import { parseRequestJson, toRouteError } from '@/lib/api/route-error'
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const body = await request.json()
+  const parsed = await parseRequestJson(request)
+  if (!parsed.ok) {
+    return Response.json({ error: 'Invalid request body.' }, { status: 400 })
+  }
+  const body = parsed.data
 
   if (body.name !== undefined && (typeof body.name !== 'string' || !body.name.trim())) {
     return Response.json({ error: 'Name must be a non-empty string.' }, { status: 400 })
@@ -29,7 +34,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     .select('*')
     .single()
 
-  if (error) return Response.json({ error: error.message }, { status: 500 })
+  if (error) {
+    const { body: errorBody, status } = toRouteError(error)
+    return Response.json(errorBody, { status })
+  }
   return Response.json(toFeeCategory(data))
 }
 
@@ -38,6 +46,9 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
   const supabase = createServiceClient()
   const { error } = await supabase.from('fee_categories').delete().eq('id', id)
 
-  if (error) return Response.json({ error: error.message }, { status: 500 })
+  if (error) {
+    const { body, status } = toRouteError(error)
+    return Response.json(body, { status })
+  }
   return new Response(null, { status: 204 })
 }
