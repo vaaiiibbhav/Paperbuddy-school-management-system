@@ -1,11 +1,11 @@
 'use client'
 
+import { useEffect } from 'react'
 import { Wallet, AlertCircle, Percent, Bell, CalendarCheck, GraduationCap } from 'lucide-react'
 import { PageHeader } from '@/components/shared/page-header'
 import { AlertStrip } from '@/components/overview/alert-strip'
 import { StatCard } from '@/components/overview/stat-card'
 import { QuickNavCard } from '@/components/overview/quick-nav-card'
-import { alerts } from '@/lib/mock-data'
 import { useFilterStore } from '@/lib/store/use-filter-store'
 import { useAlertStore, visibleAlerts } from '@/lib/store/use-alert-store'
 import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
@@ -20,9 +20,17 @@ export default function OverviewPage() {
   const students = useReferenceDataStore((state) => state.students)
   const transactions = useReferenceDataStore((state) => state.transactions)
   const defaulters = useDefaulterStore((state) => state.defaulters)
+  const loadDefaulters = useDefaulterStore((state) => state.loadDefaulters)
+  const alerts = useAlertStore((state) => state.alerts)
+  const loadAlerts = useAlertStore((state) => state.loadAlerts)
   const scopedStudents = studentsInScope(students, schoolId, classId)
   const activeAlerts = visibleAlerts(alerts, dismissedIds)
   const stats = computeOverviewStats(scopedStudents, transactions, defaulters, activeAlerts)
+
+  useEffect(() => {
+    loadDefaulters()
+    loadAlerts()
+  }, [loadDefaulters, loadAlerts])
 
   return (
     <div>

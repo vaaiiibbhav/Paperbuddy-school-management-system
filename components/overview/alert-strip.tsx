@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, X } from 'lucide-react'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { useAlertStore, visibleAlerts } from '@/lib/store/use-alert-store'
 import type { Alert } from '@/lib/mock-data/alerts'
@@ -41,7 +42,11 @@ export function AlertStrip({ alerts }: AlertStripProps) {
             </span>
             <button
               aria-label={`Dismiss alert: ${alert.message}`}
-              onClick={() => dismissAlert(alert.id)}
+              onClick={() => {
+                dismissAlert(alert.id).catch((err) => {
+                  toast.error(err instanceof Error ? err.message : 'Failed to dismiss alert')
+                })
+              }}
               className="opacity-70 hover:opacity-100"
             >
               <X className="h-4 w-4" />
