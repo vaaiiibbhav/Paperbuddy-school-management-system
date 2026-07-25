@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { StatusBadge } from '@/components/shared/status-badge'
 import { EmptyState } from '@/components/shared/empty-state'
 import { Button } from '@/components/ui/button'
-import { students } from '@/lib/mock-data'
+import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { formatCurrency, formatDate } from '@/lib/format'
 import type { Transaction, PaymentMode } from '@/lib/types'
 import { ReceiptPreviewModal } from './receipt-preview-modal'
@@ -18,6 +18,7 @@ interface TransactionLogProps {
 }
 
 export function TransactionLog({ transactions }: TransactionLogProps) {
+  const students = useReferenceDataStore((state) => state.students)
   const [selected, setSelected] = useState<Transaction | null>(null)
 
   if (transactions.length === 0) {

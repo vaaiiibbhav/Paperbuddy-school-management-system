@@ -1,10 +1,52 @@
+'use client'
+
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
+import { AlertCircle } from 'lucide-react'
 import { Sidebar } from '@/components/layout/sidebar'
 import { Topbar } from '@/components/layout/topbar'
 import { AIInsightsSheet } from '@/components/layout/ai-insights-sheet'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { GlassCard } from '@/components/shared/glass-card'
+import { Button } from '@/components/ui/button'
+import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
+import { useFilterStore } from '@/lib/store/use-filter-store'
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const status = useReferenceDataStore((state) => state.status)
+  const error = useReferenceDataStore((state) => state.error)
+  const loadReferenceData = useReferenceDataStore((state) => state.loadReferenceData)
+
+  useEffect(() => {
+    loadReferenceData().then(() => {
+      const { schools } = useReferenceDataStore.getState()
+      const filterState = useFilterStore.getState()
+      if (!filterState.schoolId && schools.length > 0) {
+        filterState.setSchool(schools[0].id)
+      }
+    })
+  }, [loadReferenceData])
+
+  if (status === 'idle' || status === 'loading') {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <GlassCard className="text-sm text-slate-400">Loading FeeFlow…</GlassCard>
+      </div>
+    )
+  }
+
+  if (status === 'error') {
+    return (
+      <div className="flex min-h-screen items-center justify-center p-4">
+        <GlassCard className="flex max-w-sm flex-col items-center gap-3 text-center">
+          <AlertCircle className="h-8 w-8 text-rose-400" />
+          <p className="text-sm text-slate-300">{error ?? 'Something went wrong loading FeeFlow.'}</p>
+          <Button onClick={() => loadReferenceData()}>Retry</Button>
+        </GlassCard>
+      </div>
+    )
+  }
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="flex min-h-screen">
