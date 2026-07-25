@@ -11,6 +11,9 @@ export async function GET() {
   if (error) return Response.json({ error: error.message }, { status: 500 })
 
   return Response.json(
-    data.map((row: any) => toWhatsAppLogEntry(row, row.students?.name ?? 'Unknown'))
+    data.map((row) => {
+      const student = Array.isArray(row.students) ? row.students[0] : row.students
+      return toWhatsAppLogEntry(row, student?.name ?? 'Unknown')
+    })
   )
 }
