@@ -24,6 +24,7 @@ export default function FeeManagementPage() {
   const deleteFee = useFeeStore((state) => state.deleteFee)
   const loadFees = useFeeStore((state) => state.loadFees)
   const defaulters = useDefaulterStore((state) => state.defaulters)
+  const loadDefaulters = useDefaulterStore((state) => state.loadDefaulters)
   const schoolId = useFilterStore((state) => state.schoolId)
   const classId = useFilterStore((state) => state.classId)
   const students = useReferenceDataStore((state) => state.students)
@@ -47,8 +48,10 @@ export default function FeeManagementPage() {
   )
 
   useEffect(() => {
-    loadFees()
-  }, [loadFees])
+    Promise.all([loadFees(), loadDefaulters()]).catch((err) => {
+      toast.error(err instanceof Error ? err.message : 'Failed to load fee data')
+    })
+  }, [loadFees, loadDefaulters])
 
   function openCreateModal() {
     setEditingFee(null)
