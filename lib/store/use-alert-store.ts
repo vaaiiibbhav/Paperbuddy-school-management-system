@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { fetchJson, fetchNoBody } from '@/lib/api/fetch-json'
 import type { Alert } from '@/lib/mock-data/alerts'
 
 interface AlertState {
@@ -13,18 +14,12 @@ export const useAlertStore = create<AlertState>((set, get) => ({
   alerts: [],
   dismissedIds: [],
   loadAlerts: async () => {
-    const response = await fetch('/api/alerts')
-    const body = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(body.error ?? `Request failed with status ${response.status}`)
-    set({ alerts: body })
+    const alerts = await fetchJson<Alert[]>('/api/alerts')
+    set({ alerts })
   },
   dismissAlert: async (id) => {
     if (get().dismissedIds.includes(id)) return
-    const response = await fetch(`/api/alerts/${id}/dismiss`, { method: 'PATCH' })
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}))
-      throw new Error(body.error ?? `Request failed with status ${response.status}`)
-    }
+    await fetchNoBody(`/api/alerts/${id}/dismiss`, { method: 'PATCH' })
     set((state) => ({ dismissedIds: [...state.dismissedIds, id] }))
   },
   resetDismissed: () => set({ dismissedIds: [] }),

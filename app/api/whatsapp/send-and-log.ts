@@ -28,6 +28,9 @@ export async function sendAndLog(
     .select('*')
     .single()
 
-  if (error) throw new Error(error.message)
+  // Throw the original Supabase error (not a wrapped Error) so callers can
+  // inspect `.code` and translate it into a clean 4xx via toRouteError
+  // instead of leaking the raw Postgres message.
+  if (error) throw error
   return toWhatsAppLogEntry(data, student.name)
 }

@@ -79,8 +79,8 @@ export function FeeCrudModal({ open, onOpenChange, fee }: FeeCrudModalProps) {
       amount: Number(form.amount),
       appliesTo: form.appliesTo,
       targetIds: fee?.targetIds ?? [],
-      discountPercent: form.discountPercent ? Number(form.discountPercent) : undefined,
-      penaltyPercent: form.penaltyPercent ? Number(form.penaltyPercent) : undefined,
+      discountPercent: form.discountPercent ? Number(form.discountPercent) : null,
+      penaltyPercent: form.penaltyPercent ? Number(form.penaltyPercent) : null,
       dueDate: form.dueDate || new Date().toISOString().slice(0, 10),
     }
 

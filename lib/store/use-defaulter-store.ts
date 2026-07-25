@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { fetchJson } from '@/lib/api/fetch-json'
 import type { Defaulter, UrgencyTier } from '@/lib/types'
 
 interface DefaulterState {
@@ -9,10 +10,8 @@ interface DefaulterState {
 export const useDefaulterStore = create<DefaulterState>((set) => ({
   defaulters: [],
   loadDefaulters: async () => {
-    const response = await fetch('/api/defaulters')
-    const body = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(body.error ?? `Request failed with status ${response.status}`)
-    set({ defaulters: body })
+    const defaulters = await fetchJson<Defaulter[]>('/api/defaulters')
+    set({ defaulters })
   },
 }))
 

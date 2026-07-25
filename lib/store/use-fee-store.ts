@@ -1,54 +1,51 @@
 import { create } from 'zustand'
+import { fetchJson, fetchNoBody } from '@/lib/api/fetch-json'
 import type { FeeCategory } from '@/lib/types'
+
+// Write-side payload: unlike FeeCategory (read-side, where an absent
+// discount/penalty is represented as `undefined`), the API needs an
+// explicit `null` to be sent over the wire in order to clear a
+// previously-set discount/penalty — `undefined` fields are dropped
+// entirely by JSON.stringify and never reach the server.
+export type FeeWritePayload = Omit<FeeCategory, 'id' | 'discountPercent' | 'penaltyPercent'> & {
+  discountPercent?: number | null
+  penaltyPercent?: number | null
+}
 
 interface FeeState {
   feeCategories: FeeCategory[]
   loadFees: () => Promise<void>
-  addFee: (fee: Omit<FeeCategory, 'id'>) => Promise<void>
-  updateFee: (id: string, updates: Partial<Omit<FeeCategory, 'id'>>) => Promise<void>
+  addFee: (fee: FeeWritePayload) => Promise<void>
+  updateFee: (id: string, updates: Partial<FeeWritePayload>) => Promise<void>
   deleteFee: (id: string) => Promise<void>
-}
-
-async function parseJsonOrThrow(response: Response) {
-  const body = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(body.error ?? `Request failed with status ${response.status}`)
-  return body
 }
 
 export const useFeeStore = create<FeeState>((set) => ({
   feeCategories: [],
   loadFees: async () => {
-    const feeCategories = await parseJsonOrThrow(await fetch('/api/fees'))
+    const feeCategories = await fetchJson<FeeCategory[]>('/api/fees')
     set({ feeCategories })
   },
   addFee: async (fee) => {
-    const created = await parseJsonOrThrow(
-      await fetch('/api/fees', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fee),
-      })
-    )
+    const created = await fetchJson<FeeCategory>('/api/fees', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fee),
+    })
     set((state) => ({ feeCategories: [...state.feeCategories, created] }))
   },
   updateFee: async (id, updates) => {
-    const updated = await parseJsonOrThrow(
-      await fetch(`/api/fees/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updates),
-      })
-    )
+    const updated = await fetchJson<FeeCategory>(`/api/fees/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updates),
+    })
     set((state) => ({
       feeCategories: state.feeCategories.map((category) => (category.id === id ? updated : category)),
     }))
   },
   deleteFee: async (id) => {
-    const response = await fetch(`/api/fees/${id}`, { method: 'DELETE' })
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}))
-      throw new Error(body.error ?? `Request failed with status ${response.status}`)
-    }
+    await fetchNoBody(`/api/fees/${id}`, { method: 'DELETE' })
     set((state) => ({ feeCategories: state.feeCategories.filter((category) => category.id !== id) }))
   },
 }))
