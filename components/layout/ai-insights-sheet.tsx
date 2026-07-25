@@ -1,13 +1,16 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Badge } from '@/components/ui/badge'
-import { aiInsights, whatsappLog } from '@/lib/mock-data'
+import { EmptyState } from '@/components/shared/empty-state'
+import { aiInsights } from '@/lib/mock-data'
 import { formatDate } from '@/lib/format'
 import { useUIStore } from '@/lib/store/use-ui-store'
 import { cn } from '@/lib/utils'
+import type { WhatsAppLogEntry } from '@/lib/types'
 
 const STATUS_TONE: Record<string, string> = {
   sent: 'border-slate-400/30 bg-slate-400/10 text-slate-300',
@@ -18,6 +21,15 @@ const STATUS_TONE: Record<string, string> = {
 export function AIInsightsSheet() {
   const open = useUIStore((state) => state.aiPanelOpen)
   const setOpen = useUIStore((state) => state.setAiPanelOpen)
+  const [whatsappLog, setWhatsappLog] = useState<WhatsAppLogEntry[]>([])
+
+  useEffect(() => {
+    if (!open) return
+    fetch('/api/whatsapp/logs')
+      .then((response) => (response.ok ? response.json() : []))
+      .then(setWhatsappLog)
+      .catch(() => setWhatsappLog([]))
+  }, [open])
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -44,19 +56,23 @@ export function AIInsightsSheet() {
           </TabsContent>
           <TabsContent value="whatsapp" className="mt-3 flex-1 overflow-hidden">
             <ScrollArea className="h-full pr-3">
-              <div className="space-y-2">
-                {whatsappLog.map((entry) => (
-                  <div key={entry.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
-                    <div>
-                      <p className="text-sm text-slate-200">{entry.recipient}</p>
-                      <p className="text-xs text-slate-500">{entry.messageType.replace('_', ' ')}</p>
+              {whatsappLog.length === 0 ? (
+                <EmptyState title="No WhatsApp activity yet" description="Sent reminders will show up here." />
+              ) : (
+                <div className="space-y-2">
+                  {whatsappLog.map((entry) => (
+                    <div key={entry.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+                      <div>
+                        <p className="text-sm text-slate-200">{entry.recipient}</p>
+                        <p className="text-xs text-slate-500">{entry.messageType.replace('_', ' ')}</p>
+                      </div>
+                      <Badge variant="outline" className={cn('capitalize', STATUS_TONE[entry.status])}>
+                        {entry.status}
+                      </Badge>
                     </div>
-                    <Badge variant="outline" className={cn('capitalize', STATUS_TONE[entry.status])}>
-                      {entry.status}
-                    </Badge>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </ScrollArea>
           </TabsContent>
         </Tabs>
