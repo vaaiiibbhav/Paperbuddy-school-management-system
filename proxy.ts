@@ -1,6 +1,11 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+function withCookies(target: NextResponse, from: NextResponse) {
+  from.cookies.getAll().forEach((cookie) => target.cookies.set(cookie))
+  return target
+}
+
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next()
 
@@ -21,6 +26,10 @@ export async function proxy(request: NextRequest) {
           })
         },
       },
+      cookieOptions: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+      },
     }
   )
 
@@ -34,20 +43,23 @@ export async function proxy(request: NextRequest) {
   const isApiRoute = pathname.startsWith('/api')
 
   if (!user && isApiRoute && !isAuthApiRoute) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return withCookies(NextResponse.json({ error: 'Unauthorized' }, { status: 401 }), response)
   }
 
   if (!user && !isApiRoute && !isAuthRoute) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    return withCookies(NextResponse.redirect(new URL('/login', request.url)), response)
   }
 
   if (user && isAuthRoute) {
-    return NextResponse.redirect(new URL('/', request.url))
+    return withCookies(NextResponse.redirect(new URL('/', request.url)), response)
   }
 
   return response
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/api/:path*',
+  ],
 }
