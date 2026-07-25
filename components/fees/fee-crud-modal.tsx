@@ -67,7 +67,7 @@ export function FeeCrudModal({ open, onOpenChange, fee }: FeeCrudModalProps) {
     }
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (!form.name.trim() || !form.amount || Number(form.amount) <= 0) {
       setError('Name and a positive amount are required.')
       return
@@ -84,14 +84,18 @@ export function FeeCrudModal({ open, onOpenChange, fee }: FeeCrudModalProps) {
       dueDate: form.dueDate || new Date().toISOString().slice(0, 10),
     }
 
-    if (fee) {
-      updateFee(fee.id, payload)
-      toast.success('Fee category updated')
-    } else {
-      addFee(payload)
-      toast.success('Fee category created')
+    try {
+      if (fee) {
+        await updateFee(fee.id, payload)
+        toast.success('Fee category updated')
+      } else {
+        await addFee(payload)
+        toast.success('Fee category created')
+      }
+      onOpenChange(false)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Something went wrong')
     }
-    onOpenChange(false)
   }
 
   return (
