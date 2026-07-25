@@ -1,7 +1,9 @@
+'use client'
+
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Download } from 'lucide-react'
-import { students } from '@/lib/mock-data'
+import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { formatCurrency, formatDate } from '@/lib/format'
 import type { Transaction, PaymentMode } from '@/lib/types'
 
@@ -13,7 +15,9 @@ interface ReceiptPreviewModalProps {
 }
 
 export function ReceiptPreviewModal({ transaction, onOpenChange }: ReceiptPreviewModalProps) {
-  const student = transaction ? students.find((s) => s.id === transaction.studentId) : null
+  const student = useReferenceDataStore((state) =>
+    transaction ? state.students.find((s) => s.id === transaction.studentId) : undefined
+  )
 
   return (
     <Dialog open={!!transaction} onOpenChange={onOpenChange}>

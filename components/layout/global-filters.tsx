@@ -6,12 +6,14 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar'
 import { Button } from '@/components/ui/button'
 import { CalendarIcon } from 'lucide-react'
-import { schools } from '@/lib/mock-data'
+import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { useFilterStore, classesForSchool } from '@/lib/store/use-filter-store'
 import { formatDateRangeLabel } from '@/lib/format'
 import type { DateRange } from 'react-day-picker'
 
 export function GlobalFilters() {
+  const schools = useReferenceDataStore((state) => state.schools)
+  const classes = useReferenceDataStore((state) => state.classes)
   const schoolId = useFilterStore((state) => state.schoolId)
   const classId = useFilterStore((state) => state.classId)
   const dateRange = useFilterStore((state) => state.dateRange)
@@ -20,7 +22,7 @@ export function GlobalFilters() {
   const setDateRange = useFilterStore((state) => state.setDateRange)
 
   const [calendarValue, setCalendarValue] = useState<DateRange | undefined>(undefined)
-  const availableClasses = classesForSchool(schoolId)
+  const availableClasses = classesForSchool(classes, schoolId)
 
   function handleCalendarSelect(range: DateRange | undefined) {
     setCalendarValue(range)

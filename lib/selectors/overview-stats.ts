@@ -1,6 +1,6 @@
-import { transactions, defaulters, alerts, attendanceSummary, students as allStudents } from '@/lib/mock-data'
+import { attendanceSummary, alerts } from '@/lib/mock-data'
 import type { Alert } from '@/lib/mock-data/alerts'
-import type { Student } from '@/lib/types'
+import type { Student, Transaction, Defaulter } from '@/lib/types'
 
 export interface OverviewStats {
   revenueMTD: number
@@ -9,8 +9,8 @@ export interface OverviewStats {
   activeAlertsCount: number
 }
 
-export function studentsInScope(schoolId: string, classId: string | null): Student[] {
-  return allStudents.filter(
+export function studentsInScope(students: Student[], schoolId: string, classId: string | null): Student[] {
+  return students.filter(
     (student) => student.schoolId === schoolId && (classId ? student.classId === classId : true)
   )
 }
@@ -22,6 +22,8 @@ export function studentsInScope(schoolId: string, classId: string | null): Stude
  */
 export function computeOverviewStats(
   scopedStudents: Student[],
+  transactions: Transaction[],
+  defaulters: Defaulter[],
   activeAlerts: Alert[] = alerts
 ): OverviewStats {
   const scopedStudentIds = new Set(scopedStudents.map((student) => student.id))

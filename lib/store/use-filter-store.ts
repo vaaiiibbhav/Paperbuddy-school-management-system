@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { schools, classes } from '@/lib/mock-data'
+import type { SchoolClass } from '@/lib/types'
 
 interface DateRange {
   from: string | null
@@ -16,18 +16,16 @@ interface FilterState {
   resetFilters: () => void
 }
 
-const DEFAULT_SCHOOL_ID = schools[0].id
-
 export const useFilterStore = create<FilterState>((set) => ({
-  schoolId: DEFAULT_SCHOOL_ID,
+  schoolId: '',
   classId: null,
   dateRange: { from: null, to: null },
   setSchool: (schoolId) => set({ schoolId, classId: null }),
   setClass: (classId) => set({ classId }),
   setDateRange: (dateRange) => set({ dateRange }),
-  resetFilters: () => set({ schoolId: DEFAULT_SCHOOL_ID, classId: null, dateRange: { from: null, to: null } }),
+  resetFilters: () => set({ schoolId: '', classId: null, dateRange: { from: null, to: null } }),
 }))
 
-export function classesForSchool(schoolId: string) {
+export function classesForSchool(classes: SchoolClass[], schoolId: string) {
   return classes.filter((c) => c.schoolId === schoolId)
 }

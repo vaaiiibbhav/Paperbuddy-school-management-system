@@ -15,8 +15,8 @@ import { TransactionLog } from '@/components/fees/transaction-log'
 import { useFeeStore } from '@/lib/store/use-fee-store'
 import { useDefaulterStore } from '@/lib/store/use-defaulter-store'
 import { useFilterStore } from '@/lib/store/use-filter-store'
+import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { studentsInScope } from '@/lib/selectors/overview-stats'
-import { transactions } from '@/lib/mock-data'
 import type { FeeCategory } from '@/lib/types'
 
 export default function FeeManagementPage() {
@@ -25,14 +25,16 @@ export default function FeeManagementPage() {
   const defaulters = useDefaulterStore((state) => state.defaulters)
   const schoolId = useFilterStore((state) => state.schoolId)
   const classId = useFilterStore((state) => state.classId)
+  const students = useReferenceDataStore((state) => state.students)
+  const transactions = useReferenceDataStore((state) => state.transactions)
   const [modalOpen, setModalOpen] = useState(false)
   const [editingFee, setEditingFee] = useState<FeeCategory | null>(null)
 
   // Global School/Class filters slice the per-student views (Defaulter Board,
   // Reconciliation). Fee categories are not per-student, so that tab is unscoped.
   const scopedStudentIds = useMemo(
-    () => new Set(studentsInScope(schoolId, classId).map((student) => student.id)),
-    [schoolId, classId]
+    () => new Set(studentsInScope(students, schoolId, classId).map((student) => student.id)),
+    [students, schoolId, classId]
   )
   const scopedDefaulters = useMemo(
     () => defaulters.filter((defaulter) => scopedStudentIds.has(defaulter.studentId)),
