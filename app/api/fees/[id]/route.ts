@@ -5,6 +5,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const { id } = await params
   const body = await request.json()
 
+  if (body.name !== undefined && (typeof body.name !== 'string' || !body.name.trim())) {
+    return Response.json({ error: 'Name must be a non-empty string.' }, { status: 400 })
+  }
+  if (body.amount !== undefined && (typeof body.amount !== 'number' || body.amount <= 0)) {
+    return Response.json({ error: 'Amount must be a positive number.' }, { status: 400 })
+  }
+
   const supabase = createServiceClient()
   const { data, error } = await supabase
     .from('fee_categories')

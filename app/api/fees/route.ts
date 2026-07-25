@@ -12,7 +12,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const body = await request.json()
 
-  if (!body.name || typeof body.name !== 'string' || !body.amount || Number(body.amount) <= 0) {
+  if (!body.name || typeof body.name !== 'string' || typeof body.amount !== 'number' || body.amount <= 0) {
     return Response.json({ error: 'Name and a positive amount are required.' }, { status: 400 })
   }
 
