@@ -17,8 +17,12 @@ export const TextGenerateEffect = ({
   gradientWords?: string[];
 }) => {
   const [scope, animate] = useAnimate();
-  let wordsArray = words.split(" ");
+  const wordsArray = words.split(" ");
   useEffect(() => {
+    // scope.current is attached to the DOM by the time this effect runs
+    // (useEffect fires after commit) — reading it as a dependency wouldn't
+    // do anything useful anyway since ref mutations don't trigger re-runs,
+    // so this only needs to fire once, on mount.
     animate(
       "span",
       {
@@ -30,7 +34,8 @@ export const TextGenerateEffect = ({
         delay: stagger(0.15),
       }
     );
-  }, [scope.current]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally run once on mount, see comment above
+  }, []);
 
   const renderWords = () => {
     return (

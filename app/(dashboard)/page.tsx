@@ -11,6 +11,7 @@ import { useFilterStore } from '@/lib/store/use-filter-store'
 import { useAlertStore, visibleAlerts } from '@/lib/store/use-alert-store'
 import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { useDefaulterStore } from '@/lib/store/use-defaulter-store'
+import { useAnalyticsStore } from '@/lib/store/use-analytics-store'
 import { computeOverviewStats, studentsInScope } from '@/lib/selectors/overview-stats'
 import { formatCurrency } from '@/lib/format'
 
@@ -24,9 +25,15 @@ export default function OverviewPage() {
   const loadDefaulters = useDefaulterStore((state) => state.loadDefaulters)
   const alerts = useAlertStore((state) => state.alerts)
   const loadAlerts = useAlertStore((state) => state.loadAlerts)
+  const analytics = useAnalyticsStore((state) => state.analytics)
+  const loadAnalytics = useAnalyticsStore((state) => state.loadAnalytics)
   const scopedStudents = studentsInScope(students, schoolId, classId)
   const activeAlerts = visibleAlerts(alerts, dismissedIds)
   const stats = computeOverviewStats(scopedStudents, transactions, defaulters, activeAlerts)
+  const revenueTrend: { value: number; direction: 'up' | 'down' } | undefined =
+    analytics?.momGrowthPercent != null
+      ? { value: analytics.momGrowthPercent, direction: analytics.momGrowthPercent >= 0 ? 'up' : 'down' }
+      : undefined
 
   useEffect(() => {
     Promise.all([loadDefaulters(), loadAlerts()]).catch((err) => {
@@ -34,13 +41,25 @@ export default function OverviewPage() {
     })
   }, [loadDefaulters, loadAlerts])
 
+  useEffect(() => {
+    if (!schoolId) return
+    loadAnalytics(schoolId, classId).catch(() => {})
+  }, [schoolId, classId, loadAnalytics])
+
   return (
     <div>
       <PageHeader title="Overview" description="Snapshot of fees, attendance, and alerts across your school." />
       <AlertStrip alerts={alerts} />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total Revenue MTD" value={stats.revenueMTD} icon={Wallet} glow="emerald" format={formatCurrency} />
+        <StatCard
+          label="Total Revenue MTD"
+          value={stats.revenueMTD}
+          icon={Wallet}
+          glow="emerald"
+          format={formatCurrency}
+          trend={revenueTrend}
+        />
         <StatCard label="Total Pending Fees" value={stats.pendingFees} icon={AlertCircle} glow="amber" format={formatCurrency} />
         <StatCard label="Overall Attendance %" value={stats.attendancePercent} icon={Percent} glow="cyan" format={(v) => `${v.toFixed(1)}%`} />
         <StatCard label="Active Alerts" value={stats.activeAlertsCount} icon={Bell} glow="rose" />

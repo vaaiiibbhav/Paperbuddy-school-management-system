@@ -23,12 +23,6 @@ export function CollectionTrendChart({ monthlyTrend }: CollectionTrendChartProps
       <div className="h-[260px]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-            <defs>
-              <linearGradient id="collectionFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.4} />
-                <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
-              </linearGradient>
-            </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
             <XAxis dataKey="label" stroke="rgba(148,163,184,0.6)" fontSize={12} tickLine={false} axisLine={false} />
             <YAxis
@@ -42,7 +36,7 @@ export function CollectionTrendChart({ monthlyTrend }: CollectionTrendChartProps
               contentStyle={{ background: '#0B0F19', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8 }}
               formatter={(value) => (typeof value === 'number' ? [formatCurrency(value), 'Collected'] : ['', ''])}
             />
-            <Area type="monotone" dataKey="collected" stroke="#8b5cf6" fill="url(#collectionFill)" strokeWidth={2} />
+            <Area type="monotone" dataKey="collected" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.1} strokeWidth={2} />
           </AreaChart>
         </ResponsiveContainer>
       </div>

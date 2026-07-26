@@ -84,13 +84,13 @@ function Calendar({
             : "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5",
           defaultClassNames.caption_label
         ),
-        month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
-        weekdays: cn("flex", defaultClassNames.weekdays),
+        month_grid: cn("w-full", defaultClassNames.month_grid),
+        weekdays: cn("grid grid-cols-7 gap-1", defaultClassNames.weekdays),
         weekday: cn(
-          "text-muted-foreground flex-1 select-none rounded-md text-[0.8rem] font-normal",
+          "text-muted-foreground select-none py-2 text-center text-[0.8rem] font-normal",
           defaultClassNames.weekday
         ),
-        week: cn("mt-2 flex w-full", defaultClassNames.week),
+        week: cn("grid grid-cols-7 gap-1", defaultClassNames.week),
         week_number_header: cn(
           "w-[--cell-size] select-none",
           defaultClassNames.week_number_header
@@ -100,7 +100,7 @@ function Calendar({
           defaultClassNames.week_number
         ),
         day: cn(
-          "group/day relative aspect-square h-full w-full select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md",
+          "group/day relative aspect-square select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md",
           defaultClassNames.day
         ),
         range_start: cn(
@@ -156,6 +156,27 @@ function Calendar({
           )
         },
         DayButton: CalendarDayButton,
+        // react-day-picker renders MonthGrid/Weekdays/Weekday/Week/Day as a
+        // real <table>/<tr>/<th>/<td> tree by default. The previous
+        // classNames tried to reskin that as flexbox (`flex`, `flex-1`) but
+        // a <tr>/<td> only honors an explicit `display` override
+        // inconsistently once nested table layout kicks in, so cells sized
+        // to content instead of an equal share of the row — adjacent
+        // two-digit day numbers rendered with zero gap between them.
+        // Overriding these as plain divs with a real `grid grid-cols-7`
+        // container sidesteps that table/flex fight entirely.
+        MonthGrid: ({ className, ...props }) => <div className={cn("w-full", className)} {...props} />,
+        Weekdays: ({ className, ...props }) => <div className={cn("grid grid-cols-7 gap-1", className)} {...props} />,
+        Weekday: ({ className, ...props }) => (
+          <div className={cn("select-none py-2 text-center text-[0.8rem] font-normal text-muted-foreground", className)} {...props} />
+        ),
+        Weeks: ({ className, ...props }) => <div className={cn("mt-1 space-y-1", className)} {...props} />,
+        Week: ({ className, week: _week, ...props }) => (
+          <div className={cn("grid grid-cols-7 gap-1", className)} {...props} />
+        ),
+        Day: ({ className, day: _day, modifiers: _modifiers, ...props }) => (
+          <div className={cn("p-0 text-center", className)} {...props} />
+        ),
         WeekNumber: ({ children, ...props }) => {
           return (
             <td {...props}>

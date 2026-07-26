@@ -123,8 +123,4 @@
 
 body {
   background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(139, 92, 246, 0.25), transparent),
-    radial-gradient(ellipse 80% 50% at 80% 0%, rgba(34, 211, 238, 0.15), transparent);
-  background-attachment: fixed;
 }

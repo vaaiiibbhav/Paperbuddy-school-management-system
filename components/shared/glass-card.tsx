@@ -4,15 +4,16 @@ import { cn } from '@/lib/utils'
 interface GlassCardProps {
   children: ReactNode
   className?: string
+  /** A flat, solid-color top accent for key-metric callouts — never a blurred glow/shadow. */
   glow?: 'violet' | 'cyan' | 'emerald' | 'amber' | 'rose' | 'none'
 }
 
-const GLOW_CLASSES: Record<NonNullable<GlassCardProps['glow']>, string> = {
-  violet: 'hover:shadow-[0_0_24px_-6px_rgba(139,92,246,0.4)]',
-  cyan: 'hover:shadow-[0_0_24px_-6px_rgba(34,211,238,0.4)]',
-  emerald: 'hover:shadow-[0_0_24px_-6px_rgba(52,211,153,0.4)]',
-  amber: 'hover:shadow-[0_0_24px_-6px_rgba(251,191,36,0.4)]',
-  rose: 'hover:shadow-[0_0_24px_-6px_rgba(244,63,94,0.4)]',
+const ACCENT_CLASSES: Record<NonNullable<GlassCardProps['glow']>, string> = {
+  violet: 'border-t-2 border-t-violet-500',
+  cyan: 'border-t-2 border-t-cyan-500',
+  emerald: 'border-t-2 border-t-emerald-500',
+  amber: 'border-t-2 border-t-amber-500',
+  rose: 'border-t-2 border-t-rose-500',
   none: '',
 }
 
@@ -20,8 +21,8 @@ export function GlassCard({ children, className, glow = 'none' }: GlassCardProps
   return (
     <div
       className={cn(
-        'rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl transition-shadow duration-300',
-        GLOW_CLASSES[glow],
+        'rounded-xl border border-white/10 bg-slate-900 p-5 transition-colors duration-200 hover:border-white/20',
+        ACCENT_CLASSES[glow],
         className
       )}
     >

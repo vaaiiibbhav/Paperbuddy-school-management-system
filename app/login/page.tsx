@@ -3,7 +3,7 @@ import { useState, useEffect, type FormEvent } from 'react'
 import { MousePointer2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import { GlassCard } from '@/components/shared/glass-card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -14,11 +14,11 @@ import { Loader2, Zap, ShieldCheck, BarChart3, ArrowRight } from 'lucide-react'
 const DEMO_ADMIN_EMAIL = 'admin@feeflow.dev'
 const DEMO_ADMIN_PASSWORD = 'FeeFlowDemo@2026'
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 }
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 }
