@@ -7,23 +7,28 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
+// Demo-only convenience credentials for the seeded admin account (scripts/seed-admin.ts
+// / scripts/seed.ts). Fine to expose here since this is the single, publicly-demoed
+// admin account for this project, not a real customer's login.
+const DEMO_ADMIN_EMAIL = 'admin@feeflow.dev'
+const DEMO_ADMIN_PASSWORD = 'FeeFlowDemo@2026'
+
 export default function LoginPage() {
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [demoLoading, setDemoLoading] = useState(false)
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
+  async function performLogin(loginEmail: string, loginPassword: string) {
     setError(null)
-    setLoading(true)
 
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
       })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(body.error ?? 'Login failed.')
@@ -31,9 +36,22 @@ export default function LoginPage() {
       router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed.')
-    } finally {
-      setLoading(false)
     }
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setLoading(true)
+    await performLogin(email, password)
+    setLoading(false)
+  }
+
+  async function handleDemoLogin() {
+    setEmail(DEMO_ADMIN_EMAIL)
+    setPassword(DEMO_ADMIN_PASSWORD)
+    setDemoLoading(true)
+    await performLogin(DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD)
+    setDemoLoading(false)
   }
 
   return (
@@ -53,10 +71,29 @@ export default function LoginPage() {
             <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
           {error && <p className="text-sm text-rose-400">{error}</p>}
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={loading || demoLoading}>
             {loading ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
+
+        <div className="my-4 flex items-center gap-3">
+          <div className="h-px flex-1 bg-white/10" />
+          <span className="text-xs text-slate-500">or</span>
+          <div className="h-px flex-1 bg-white/10" />
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full gap-1.5 border-violet-400/30 bg-violet-500/10 text-violet-200 hover:bg-violet-500/20"
+          onClick={handleDemoLogin}
+          disabled={loading || demoLoading}
+        >
+          {demoLoading ? 'Signing in…' : 'Demo Admin Login'}
+        </Button>
+        <p className="mt-3 text-center text-xs text-slate-500">
+          Demo credentials — Email: {DEMO_ADMIN_EMAIL}
+        </p>
       </GlassCard>
     </div>
   )
