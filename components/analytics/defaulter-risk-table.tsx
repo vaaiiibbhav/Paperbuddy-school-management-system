@@ -1,14 +1,17 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, Download } from 'lucide-react'
 import { GlassCard } from '@/components/shared/glass-card'
 import { EmptyState } from '@/components/shared/empty-state'
 import { StatusBadge } from '@/components/shared/status-badge'
+import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { formatCurrency } from '@/lib/format'
+import { downloadCsv } from '@/lib/export/csv'
+import { buildDefaulterExportRows, defaultersToCsv } from '@/lib/export/defaulters-export'
 import type { RiskAssessment, RiskLevel } from '@/lib/selectors/risk-assessment'
 import type { FeeType } from '@/lib/types'
 
@@ -54,11 +57,19 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
     return true
   })
 
+  function handleExport() {
+    const rows = buildDefaulterExportRows(filtered, studentById, classById)
+    downloadCsv(`defaulters-${new Date().toISOString().slice(0, 10)}.csv`, defaultersToCsv(rows))
+  }
+
   return (
     <GlassCard>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-slate-200">Defaulter Risk Table</h3>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" size="sm" onClick={handleExport} disabled={filtered.length === 0} className="gap-1.5">
+            <Download className="h-3.5 w-3.5" /> Export CSV
+          </Button>
           <Select value={riskFilter} onValueChange={(v) => setRiskFilter(v as RiskLevel | 'all')}>
             <SelectTrigger className="w-[130px] border-white/10 bg-white/5 text-slate-200">
               <SelectValue placeholder="Risk Level" />
