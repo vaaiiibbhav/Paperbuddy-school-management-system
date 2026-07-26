@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion'
 import { AlertCircle } from 'lucide-react'
 import { Sidebar } from '@/components/layout/sidebar'
 import { Topbar } from '@/components/layout/topbar'
@@ -13,6 +15,7 @@ import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { useFilterStore } from '@/lib/store/use-filter-store'
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
   const status = useReferenceDataStore((state) => state.status)
   const error = useReferenceDataStore((state) => state.error)
   const loadReferenceData = useReferenceDataStore((state) => state.loadReferenceData)
@@ -53,7 +56,19 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar />
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">{children}</main>
+          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={pathname}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+              >
+                {children}
+              </motion.div>
+            </AnimatePresence>
+          </main>
         </div>
         <AIInsightsSheet />
       </div>
