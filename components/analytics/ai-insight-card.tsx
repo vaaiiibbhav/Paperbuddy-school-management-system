@@ -27,7 +27,7 @@ export function AIInsightCard({ assessments, limit = 5 }: AIInsightCardProps) {
   return (
     <GlassCard glow="violet">
       <div className="mb-3 flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-200">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-zinc-200">
           <Sparkles className="h-4 w-4 text-violet-400" /> Top Priority Actions
         </span>
         {topPriority.length > 0 && (
@@ -38,7 +38,7 @@ export function AIInsightCard({ assessments, limit = 5 }: AIInsightCardProps) {
       </div>
 
       {topPriority.length === 0 ? (
-        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-emerald-300">
+        <div className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-800/50 p-3 text-sm text-emerald-300">
           <CheckCircle2 className="h-4 w-4 shrink-0" /> No high-risk defaulters right now.
         </div>
       ) : (
@@ -46,9 +46,9 @@ export function AIInsightCard({ assessments, limit = 5 }: AIInsightCardProps) {
           {topPriority.map((assessment) => {
             const student = studentById.get(assessment.studentId)
             return (
-              <div key={assessment.id} className="rounded-xl border border-white/10 bg-white/5 p-3">
-                <p className="text-sm font-medium text-slate-100">{student?.name ?? 'Unknown student'}</p>
-                <p className="mt-1 text-xs text-slate-400">{assessment.recommendation}</p>
+              <div key={assessment.id} className="rounded-xl border border-zinc-800 bg-zinc-800/50 p-3">
+                <p className="text-sm font-medium text-zinc-100">{student?.name ?? 'Unknown student'}</p>
+                <p className="mt-1 text-xs text-zinc-400">{assessment.recommendation}</p>
               </div>
             )
           })}

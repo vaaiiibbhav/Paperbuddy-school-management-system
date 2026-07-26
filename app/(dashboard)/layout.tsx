@@ -8,6 +8,7 @@ import { AlertCircle } from 'lucide-react'
 import { Sidebar } from '@/components/layout/sidebar'
 import { Topbar } from '@/components/layout/topbar'
 import { AIInsightsSheet } from '@/components/layout/ai-insights-sheet'
+import { CommandPalette } from '@/components/layout/command-palette'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { GlassCard } from '@/components/shared/glass-card'
 import { Button } from '@/components/ui/button'
@@ -33,7 +34,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   if (status === 'idle' || status === 'loading') {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <GlassCard className="text-sm text-slate-400">Loading FeeFlow…</GlassCard>
+        <GlassCard className="text-sm text-zinc-400">Loading FeeFlow…</GlassCard>
       </div>
     )
   }
@@ -43,7 +44,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen items-center justify-center p-4">
         <GlassCard className="flex max-w-sm flex-col items-center gap-3 text-center">
           <AlertCircle className="h-8 w-8 text-rose-400" />
-          <p className="text-sm text-slate-300">{error ?? 'Something went wrong loading FeeFlow.'}</p>
+          <p className="text-sm text-zinc-300">{error ?? 'Something went wrong loading FeeFlow.'}</p>
           <Button onClick={() => loadReferenceData()}>Retry</Button>
         </GlassCard>
       </div>
@@ -71,6 +72,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </main>
         </div>
         <AIInsightsSheet />
+        <CommandPalette />
       </div>
     </TooltipProvider>
   )

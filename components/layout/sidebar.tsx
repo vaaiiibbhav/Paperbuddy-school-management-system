@@ -8,9 +8,10 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { navItems } from './nav-items'
+import { navGroups } from './nav-items'
 import { useUIStore } from '@/lib/store/use-ui-store'
 import { AIInsightsPanel } from './ai-insights-panel'
+import { Logo } from '@/components/shared/logo'
 
 function SidebarContent({ collapsed }: { collapsed: boolean }) {
   const pathname = usePathname()
@@ -18,43 +19,62 @@ function SidebarContent({ collapsed }: { collapsed: boolean }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2 px-4 py-5">
-        <div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400" />
-        {!collapsed && <span className="text-lg font-semibold tracking-tight text-slate-100">FeeFlow</span>}
+        <Logo showWordmark={!collapsed} />
       </div>
 
-      <nav className="flex-1 space-y-1 px-2">
-        {navItems.map((item) => {
-          const active = pathname === item.href
-          const link = (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                active
-                  ? 'bg-white/10 text-slate-100 shadow-[0_0_0_1px_rgba(255,255,255,0.1)]'
-                  : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
-              )}
-            >
-              <item.icon className={cn('h-5 w-5 shrink-0', active && 'text-violet-400')} />
-              {!collapsed && <span>{item.label}</span>}
-            </Link>
-          )
+      <nav className="flex-1 space-y-4 px-2">
+        {navGroups.map((group) => (
+          <div key={group.label}>
+            {!collapsed && (
+              <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                {group.label}
+              </p>
+            )}
+            <div className="space-y-1">
+              {group.items.map((item) => {
+                const active = pathname === item.href
+                const link = (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                      'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                      active ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'
+                    )}
+                  >
+                    {active && (
+                      <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-violet-500" />
+                    )}
+                    <item.icon className={cn('h-5 w-5 shrink-0', active && 'text-violet-400')} />
+                    {!collapsed && <span>{item.label}</span>}
+                  </Link>
+                )
 
-          if (!collapsed) return link
+                if (!collapsed) return link
 
-          return (
-            <Tooltip key={item.href}>
-              <TooltipTrigger asChild>{link}</TooltipTrigger>
-              <TooltipContent side="right">{item.label}</TooltipContent>
-            </Tooltip>
-          )
-        })}
+                return (
+                  <Tooltip key={item.href}>
+                    <TooltipTrigger asChild>{link}</TooltipTrigger>
+                    <TooltipContent side="right">{item.label}</TooltipContent>
+                  </Tooltip>
+                )
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
-      <div className="border-t border-white/10 px-3 py-4">
+      <div className="border-t border-zinc-800 px-3 py-4">
         <AIInsightsPanel collapsed={collapsed} />
       </div>
+
+      {!collapsed && (
+        <div className="border-t border-zinc-800 px-4 py-3">
+          <span className="font-mono text-[11px] text-zinc-500">
+            Built by <span className="font-semibold text-zinc-300">Team Rocket 🚀</span>
+          </span>
+        </div>
+      )}
     </div>
   )
 }
@@ -68,11 +88,11 @@ export function MobileSidebarTrigger() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="shrink-0 text-slate-400 hover:text-slate-100 lg:hidden">
+        <Button variant="ghost" size="icon" className="shrink-0 text-zinc-400 hover:text-zinc-100 lg:hidden">
           <Menu className="h-5 w-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[260px] border-white/10 bg-[#0B0F19] p-0">
+      <SheetContent side="left" className="w-[260px] border-zinc-800 bg-[#18181b] p-0">
         <SheetTitle className="sr-only">Navigation</SheetTitle>
         <SidebarContent collapsed={false} />
       </SheetContent>
@@ -88,14 +108,14 @@ export function Sidebar() {
     <motion.aside
       animate={{ width: collapsed ? 72 : 260 }}
       transition={{ duration: 0.2, ease: 'easeInOut' }}
-      className="relative hidden shrink-0 border-r border-white/10 bg-[#0B0F19]/80 backdrop-blur-xl lg:block"
+      className="relative hidden shrink-0 border-r border-zinc-800 bg-zinc-950 lg:block"
     >
       <SidebarContent collapsed={collapsed} />
       <Button
         variant="ghost"
         size="icon"
         onClick={toggleSidebar}
-        className="absolute -right-3 top-6 h-6 w-6 rounded-full border border-white/10 bg-[#0B0F19] text-slate-400 hover:text-slate-100"
+        className="absolute -right-3 top-6 h-6 w-6 rounded-full border border-zinc-800 bg-[#18181b] text-zinc-400 hover:text-zinc-100"
       >
         {collapsed ? <ChevronsRight className="h-3.5 w-3.5" /> : <ChevronsLeft className="h-3.5 w-3.5" />}
       </Button>

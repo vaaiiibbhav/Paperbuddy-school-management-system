@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Wallet, AlertCircle, Percent, Bell, CalendarCheck, GraduationCap } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/shared/page-header'
@@ -34,11 +34,14 @@ export default function OverviewPage() {
     analytics?.momGrowthPercent != null
       ? { value: analytics.momGrowthPercent, direction: analytics.momGrowthPercent >= 0 ? 'up' : 'down' }
       : undefined
+  const [statsLoading, setStatsLoading] = useState(true)
 
   useEffect(() => {
-    Promise.all([loadDefaulters(), loadAlerts()]).catch((err) => {
-      toast.error(err instanceof Error ? err.message : 'Failed to load dashboard data')
-    })
+    Promise.all([loadDefaulters(), loadAlerts()])
+      .catch((err) => {
+        toast.error(err instanceof Error ? err.message : 'Failed to load dashboard data')
+      })
+      .finally(() => setStatsLoading(false))
   }, [loadDefaulters, loadAlerts])
 
   useEffect(() => {
@@ -59,13 +62,28 @@ export default function OverviewPage() {
           glow="emerald"
           format={formatCurrency}
           trend={revenueTrend}
+          isLoading={statsLoading}
         />
-        <StatCard label="Total Pending Fees" value={stats.pendingFees} icon={AlertCircle} glow="amber" format={formatCurrency} />
-        <StatCard label="Overall Attendance %" value={stats.attendancePercent} icon={Percent} glow="cyan" format={(v) => `${v.toFixed(1)}%`} />
-        <StatCard label="Active Alerts" value={stats.activeAlertsCount} icon={Bell} glow="rose" />
+        <StatCard
+          label="Total Pending Fees"
+          value={stats.pendingFees}
+          icon={AlertCircle}
+          glow="amber"
+          format={formatCurrency}
+          isLoading={statsLoading}
+        />
+        <StatCard
+          label="Overall Attendance %"
+          value={stats.attendancePercent}
+          icon={Percent}
+          glow="cyan"
+          format={(v) => `${v.toFixed(1)}%`}
+          isLoading={statsLoading}
+        />
+        <StatCard label="Active Alerts" value={stats.activeAlertsCount} icon={Bell} glow="rose" isLoading={statsLoading} />
       </div>
 
-      <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-400">Quick Navigation</h2>
+      <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-zinc-400">Quick Navigation</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <QuickNavCard href="/fees" title="Fee Management" description="Manage fee categories, defaulters, and reconciliation." icon={Wallet} />
         <QuickNavCard href="/attendance" title="Attendance" description="Track attendance trends and send alerts." icon={CalendarCheck} />

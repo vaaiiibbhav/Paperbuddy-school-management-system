@@ -13,7 +13,7 @@ const TONE_CLASSES: Record<StatusTone, string> = {
   warning: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
   danger: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
   info: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300',
-  neutral: 'border-white/10 bg-white/5 text-slate-300',
+  neutral: 'border-zinc-800 bg-zinc-800/50 text-zinc-300',
 }
 
 export function StatusBadge({ label, tone }: StatusBadgeProps) {

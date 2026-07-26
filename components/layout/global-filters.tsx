@@ -35,7 +35,7 @@ export function GlobalFilters() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Select value={schoolId} onValueChange={setSchool}>
-        <SelectTrigger className="w-[180px] border-white/10 bg-white/5 text-slate-200">
+        <SelectTrigger className="w-[180px] border-zinc-800 bg-zinc-800/50 text-zinc-200">
           <SelectValue placeholder="School" />
         </SelectTrigger>
         <SelectContent>
@@ -48,7 +48,7 @@ export function GlobalFilters() {
       </Select>
 
       <Select value={classId ?? 'all'} onValueChange={(value) => setClass(value === 'all' ? null : value)}>
-        <SelectTrigger className="w-[150px] border-white/10 bg-white/5 text-slate-200">
+        <SelectTrigger className="w-[150px] border-zinc-800 bg-zinc-800/50 text-zinc-200">
           <SelectValue placeholder="Class" />
         </SelectTrigger>
         <SelectContent>
@@ -63,12 +63,12 @@ export function GlobalFilters() {
 
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-[220px] justify-start border-white/10 bg-white/5 text-slate-200 hover:bg-white/10">
+          <Button variant="outline" className="w-[220px] justify-start border-zinc-800 bg-zinc-800/50 text-zinc-200 hover:bg-zinc-800">
             <CalendarIcon className="mr-2 h-4 w-4" />
             {formatDateRangeLabel(dateRange.from, dateRange.to)}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto border-white/10 bg-[#0B0F19] p-0" align="start">
+        <PopoverContent className="w-auto border-zinc-800 bg-[#18181b] p-0" align="start">
           <Calendar mode="range" selected={calendarValue} onSelect={handleCalendarSelect} numberOfMonths={2} />
         </PopoverContent>
       </Popover>

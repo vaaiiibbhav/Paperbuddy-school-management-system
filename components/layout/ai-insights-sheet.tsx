@@ -13,8 +13,8 @@ import { cn } from '@/lib/utils'
 import type { WhatsAppLogEntry } from '@/lib/types'
 
 const STATUS_TONE: Record<string, string> = {
-  queued: 'border-white/20 bg-white/10 text-slate-300',
-  sent: 'border-slate-400/30 bg-slate-400/10 text-slate-300',
+  queued: 'border-zinc-700 bg-zinc-800 text-zinc-300',
+  sent: 'border-zinc-500/30 bg-zinc-500/10 text-zinc-300',
   delivered: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300',
   read: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
   failed: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
@@ -35,12 +35,12 @@ export function AIInsightsSheet() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent side="right" className="w-[380px] border-white/10 bg-[#0B0F19] sm:w-[420px]">
+      <SheetContent side="right" className="w-[380px] border-l border-zinc-800 bg-zinc-950 sm:w-[420px]">
         <SheetHeader>
-          <SheetTitle className="text-slate-100">AI Insights & Notifications</SheetTitle>
+          <SheetTitle className="text-zinc-100">AI Insights & Notifications</SheetTitle>
         </SheetHeader>
         <Tabs defaultValue="insights" className="mt-4 flex h-[calc(100%-4rem)] flex-col px-4">
-          <TabsList className="grid w-full grid-cols-2 bg-white/5">
+          <TabsList className="grid w-full grid-cols-2 bg-zinc-800/50">
             <TabsTrigger value="insights">AI Insights</TabsTrigger>
             <TabsTrigger value="whatsapp">WhatsApp Log</TabsTrigger>
           </TabsList>
@@ -48,9 +48,9 @@ export function AIInsightsSheet() {
             <ScrollArea className="h-full pr-3">
               <div className="space-y-3">
                 {aiInsights.map((insight) => (
-                  <div key={insight.id} className="rounded-xl border border-white/10 bg-white/5 p-3">
-                    <p className="text-sm text-slate-200">{insight.text}</p>
-                    <p className="mt-1 text-xs text-slate-500">{formatDate(insight.timestamp)}</p>
+                  <div key={insight.id} className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
+                    <p className="text-sm text-zinc-200">{insight.text}</p>
+                    <p className="mt-1 text-xs text-zinc-400">{formatDate(insight.timestamp)}</p>
                   </div>
                 ))}
               </div>
@@ -63,10 +63,10 @@ export function AIInsightsSheet() {
               ) : (
                 <div className="space-y-2">
                   {whatsappLog.map((entry) => (
-                    <div key={entry.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+                    <div key={entry.id} className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900 p-3">
                       <div>
-                        <p className="text-sm text-slate-200">{entry.recipient}</p>
-                        <p className="text-xs text-slate-500">{entry.messageType.replace('_', ' ')}</p>
+                        <p className="text-sm text-zinc-200">{entry.recipient}</p>
+                        <p className="text-xs text-zinc-400">{entry.messageType.replace('_', ' ')}</p>
                       </div>
                       <Badge variant="outline" className={cn('capitalize', STATUS_TONE[entry.status])}>
                         {entry.status}

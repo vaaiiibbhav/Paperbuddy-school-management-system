@@ -6,9 +6,9 @@ import { formatCurrency } from '@/lib/format'
 import type { Transaction, PaymentMode } from '@/lib/types'
 
 const MODE_COLORS: Record<PaymentMode, string> = {
-  upi: '#8b5cf6',
-  cash: '#22d3ee',
-  cheque: '#fbbf24',
+  upi: '#10b981',
+  cash: '#a1a1aa',
+  cheque: '#818cf8',
 }
 
 const MODE_LABEL: Record<PaymentMode, string> = {
@@ -31,7 +31,7 @@ export function ReconciliationChart({ transactions }: ReconciliationChartProps) 
 
   return (
     <GlassCard>
-      <h3 className="mb-4 text-sm font-semibold text-slate-200">Payment Mode Breakdown</h3>
+      <h3 className="mb-4 text-sm font-semibold text-zinc-100">Payment Mode Breakdown</h3>
       <div className="relative h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -41,7 +41,7 @@ export function ReconciliationChart({ transactions }: ReconciliationChartProps) 
               ))}
             </Pie>
             <Tooltip
-              contentStyle={{ background: '#0B0F19', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8 }}
+              contentStyle={{ background: '#18181b', border: '1px solid #27272a', borderRadius: 8, padding: '10px', fontSize: 12, color: '#f4f4f5' }}
               formatter={(value) => {
                 if (typeof value === 'number') {
                   return formatCurrency(value)
@@ -52,16 +52,16 @@ export function ReconciliationChart({ transactions }: ReconciliationChartProps) 
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <p className="text-xs text-slate-400">Total</p>
-          <p className="text-lg font-semibold text-slate-100">{formatCurrency(grandTotal)}</p>
+          <p className="text-xs text-zinc-400">Total</p>
+          <p className="text-lg font-semibold text-zinc-100">{formatCurrency(grandTotal)}</p>
         </div>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         {totals.map((item) => (
           <div key={item.mode}>
             <div className="mx-auto mb-1 h-2 w-2 rounded-full" style={{ backgroundColor: MODE_COLORS[item.mode] }} />
-            <p className="text-xs text-slate-400">{item.name}</p>
-            <p className="text-sm font-medium text-slate-200">{formatCurrency(item.value)}</p>
+            <p className="text-xs text-zinc-400">{item.name}</p>
+            <p className="text-sm font-medium text-zinc-200">{formatCurrency(item.value)}</p>
           </div>
         ))}
       </div>

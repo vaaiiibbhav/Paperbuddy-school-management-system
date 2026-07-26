@@ -100,9 +100,9 @@ export function FeeCrudModal({ open, onOpenChange, fee }: FeeCrudModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-white/10 bg-[#0B0F19] sm:max-w-md">
+      <DialogContent className="border-zinc-800 bg-[#18181b] sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-slate-100">{fee ? 'Edit Fee Category' : 'Create Fee Category'}</DialogTitle>
+          <DialogTitle className="text-zinc-100">{fee ? 'Edit Fee Category' : 'Create Fee Category'}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">

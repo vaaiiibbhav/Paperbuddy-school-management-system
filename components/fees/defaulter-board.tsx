@@ -23,10 +23,10 @@ export function DefaulterBoard({ defaulters }: DefaulterBoardProps) {
         return (
           <div key={tier.key} className={`rounded-2xl border bg-white/[0.02] p-3 ${tier.accent}`}>
             <div className="mb-3 flex items-center justify-between px-1">
-              <h3 className="text-sm font-semibold text-slate-200">
+              <h3 className="text-sm font-semibold text-zinc-200">
                 {tier.emoji} {tier.label}
               </h3>
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-slate-300">{tierDefaulters.length}</span>
+              <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">{tierDefaulters.length}</span>
             </div>
             <ScrollArea className="h-[420px] pr-2">
               {tierDefaulters.length === 0 ? (

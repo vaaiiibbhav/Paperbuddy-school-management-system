@@ -15,8 +15,8 @@ export function PlaceholderView({ title, description, icon: Icon = Sparkles }: P
         <Icon className="h-8 w-8 text-violet-300" />
       </div>
       <div>
-        <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
-        <p className="mt-1 max-w-sm text-sm text-slate-400">{description}</p>
+        <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+        <p className="mt-1 max-w-sm text-sm text-zinc-400">{description}</p>
       </div>
     </GlassCard>
   )

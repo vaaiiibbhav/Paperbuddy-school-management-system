@@ -16,7 +16,7 @@ export function AIInsightsPanel({ collapsed }: AIInsightsPanelProps) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-slate-300 hover:bg-white/10"
+        className="relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-800/50 text-zinc-300 hover:bg-zinc-800"
       >
         <Bell className="h-4 w-4 text-cyan-400" />
         <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-violet-500 text-[10px] font-semibold text-white">
@@ -27,9 +27,9 @@ export function AIInsightsPanel({ collapsed }: AIInsightsPanelProps) {
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3">
+    <div className="space-y-2 rounded-xl border border-zinc-800 bg-zinc-800/50 p-3">
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-400">
           <Bell className="h-3.5 w-3.5 text-cyan-400" /> AI Insights
         </span>
         <span className="rounded-full bg-violet-500/20 px-1.5 py-0.5 text-[10px] font-medium text-violet-300">
@@ -38,7 +38,7 @@ export function AIInsightsPanel({ collapsed }: AIInsightsPanelProps) {
       </div>
       <div className="space-y-1.5">
         {latest.map((insight) => (
-          <p key={insight.id} className="line-clamp-2 text-xs text-slate-400">
+          <p key={insight.id} className="line-clamp-2 text-xs text-zinc-400">
             {insight.text}
           </p>
         ))}

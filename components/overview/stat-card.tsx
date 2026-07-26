@@ -16,6 +16,7 @@ interface StatCardProps {
   glow: AccentColor
   format?: (value: number) => string
   trend?: { value: number; direction: 'up' | 'down' }
+  isLoading?: boolean
 }
 
 const ICON_TINT: Record<AccentColor, string> = {
@@ -26,23 +27,40 @@ const ICON_TINT: Record<AccentColor, string> = {
   rose: 'bg-rose-500/10 text-rose-400',
 }
 
-export function StatCard({ label, value, icon: Icon, glow, format, trend }: StatCardProps) {
+export function StatCard({ label, value, icon: Icon, glow, format, trend, isLoading = false }: StatCardProps) {
   const [display, setDisplay] = useState(0)
 
   useEffect(() => {
+    if (isLoading) return
     const controls = animate(0, value, {
       duration: 1.2,
       onUpdate: (latest) => setDisplay(latest),
     })
     return () => controls.stop()
-  }, [value])
+  }, [value, isLoading])
+
+  if (isLoading) {
+    return (
+      <div className="animate-pulse rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-5">
+        <div className="flex items-start justify-between">
+          <div className="w-full space-y-3">
+            <div className="h-3 w-24 rounded bg-zinc-800" />
+            <div className="h-7 w-32 rounded bg-zinc-800" />
+          </div>
+          <div className="rounded-lg bg-zinc-800 p-2.5">
+            <Icon className="h-5 w-5 text-zinc-700" />
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <GlassCard glow={glow}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="mt-2 text-2xl font-semibold text-slate-100">
+          <p className="text-sm text-zinc-400">{label}</p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-50">
             {format ? format(display) : Math.round(display).toLocaleString('en-IN')}
           </p>
           {trend && (

@@ -38,18 +38,17 @@ export function MetricCard({ label, value, icon: Icon, glow = 'violet', format, 
 
   if (isLoading) {
     return (
-      <GlassCard glow={glow}>
+      <div className="animate-pulse rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-5">
         <div className="flex items-start justify-between">
           <div className="w-full space-y-3">
-            <div className="h-3 w-24 animate-pulse rounded bg-white/10" />
-            <div className="h-7 w-32 animate-pulse rounded bg-white/10" />
-            <div className="h-3 w-20 animate-pulse rounded bg-white/10" />
+            <div className="h-3 w-24 rounded bg-zinc-800" />
+            <div className="h-7 w-32 rounded bg-zinc-800" />
           </div>
-          <div className="rounded-lg bg-white/5 p-2.5">
-            <Icon className="h-5 w-5 text-slate-600" />
+          <div className="rounded-lg bg-zinc-800 p-2.5">
+            <Icon className="h-5 w-5 text-zinc-700" />
           </div>
         </div>
-      </GlassCard>
+      </div>
     )
   }
 
@@ -57,8 +56,8 @@ export function MetricCard({ label, value, icon: Icon, glow = 'violet', format, 
     <GlassCard glow={glow}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="mt-2 text-2xl font-semibold text-slate-100">
+          <p className="text-sm text-zinc-400">{label}</p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-50">
             {format ? format(display) : Math.round(display).toLocaleString('en-IN')}
           </p>
           {trend && (

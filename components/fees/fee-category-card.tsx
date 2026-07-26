@@ -32,9 +32,9 @@ export function FeeCategoryCard({ fee, onEdit, onDelete }: FeeCategoryCardProps)
           </Button>
         </div>
       </div>
-      <h3 className="mt-3 text-sm font-semibold text-slate-100">{fee.name}</h3>
-      <p className="mt-1 text-xl font-semibold text-slate-100">{formatCurrency(fee.amount)}</p>
-      <div className="mt-3 space-y-1 text-xs text-slate-400">
+      <h3 className="mt-3 text-sm font-semibold text-zinc-100">{fee.name}</h3>
+      <p className="mt-1 text-xl font-semibold text-zinc-100">{formatCurrency(fee.amount)}</p>
+      <div className="mt-3 space-y-1 text-xs text-zinc-400">
         <p>
           Applies to:{' '}
           {fee.appliesTo === 'all' ? 'All students' : `${fee.targetIds.length} ${fee.appliesTo === 'class' ? 'classes' : 'students'}`}

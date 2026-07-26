@@ -21,17 +21,17 @@ export function ReceiptPreviewModal({ transaction, onOpenChange }: ReceiptPrevie
 
   return (
     <Dialog open={!!transaction} onOpenChange={onOpenChange}>
-      <DialogContent className="border-white/10 bg-[#0B0F19] sm:max-w-sm">
+      <DialogContent className="border-zinc-800 bg-[#18181b] sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle className="text-slate-100">Payment Receipt</DialogTitle>
+          <DialogTitle className="text-zinc-100">Payment Receipt</DialogTitle>
         </DialogHeader>
         {transaction && (
-          <div className="space-y-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
-            <div className="flex justify-between"><span className="text-slate-400">Receipt ID</span><span className="text-slate-200">{transaction.receiptId}</span></div>
-            <div className="flex justify-between"><span className="text-slate-400">Student</span><span className="text-slate-200">{student?.name}</span></div>
-            <div className="flex justify-between"><span className="text-slate-400">Mode</span><span className="text-slate-200">{MODE_LABEL[transaction.mode]}</span></div>
-            <div className="flex justify-between"><span className="text-slate-400">Date</span><span className="text-slate-200">{formatDate(transaction.date)}</span></div>
-            <div className="flex justify-between border-t border-white/10 pt-3 text-base font-semibold"><span className="text-slate-300">Amount</span><span className="text-slate-100">{formatCurrency(transaction.amount)}</span></div>
+          <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-800/50 p-4 text-sm">
+            <div className="flex justify-between"><span className="text-zinc-400">Receipt ID</span><span className="text-zinc-200">{transaction.receiptId}</span></div>
+            <div className="flex justify-between"><span className="text-zinc-400">Student</span><span className="text-zinc-200">{student?.name}</span></div>
+            <div className="flex justify-between"><span className="text-zinc-400">Mode</span><span className="text-zinc-200">{MODE_LABEL[transaction.mode]}</span></div>
+            <div className="flex justify-between"><span className="text-zinc-400">Date</span><span className="text-zinc-200">{formatDate(transaction.date)}</span></div>
+            <div className="flex justify-between border-t border-zinc-800 pt-3 text-base font-semibold"><span className="text-zinc-300">Amount</span><span className="text-zinc-100">{formatCurrency(transaction.amount)}</span></div>
           </div>
         )}
         <DialogFooter>

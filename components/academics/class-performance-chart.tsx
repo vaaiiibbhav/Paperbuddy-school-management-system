@@ -11,14 +11,14 @@ interface ClassPerformanceChartProps {
 export function ClassPerformanceChart({ data }: ClassPerformanceChartProps) {
   return (
     <GlassCard>
-      <h3 className="mb-4 text-sm font-semibold text-slate-200">Average Score by Class</h3>
+      <h3 className="mb-4 text-sm font-semibold text-zinc-100">Average Score by Class</h3>
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
-            <XAxis dataKey="className" stroke="rgba(148,163,184,0.6)" fontSize={12} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+            <XAxis dataKey="className" stroke="#71717a" fontSize={12} tickLine={false} axisLine={false} />
             <YAxis
-              stroke="rgba(148,163,184,0.6)"
+              stroke="#71717a"
               fontSize={12}
               tickLine={false}
               axisLine={false}
@@ -26,9 +26,9 @@ export function ClassPerformanceChart({ data }: ClassPerformanceChartProps) {
               tickFormatter={(v: number) => `${v}%`}
             />
             <Tooltip
-              contentStyle={{ background: '#0B0F19', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8 }}
+              contentStyle={{ background: '#18181b', border: '1px solid #27272a', borderRadius: 8, padding: '10px', fontSize: 12, color: '#f4f4f5' }}
               formatter={(value) => (typeof value === 'number' ? [`${value}%`, 'Average score'] : ['', ''])}
-              cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+              cursor={{ fill: 'rgba(255,255,255,0.06)' }}
             />
             <Bar dataKey="averageScore" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
           </BarChart>

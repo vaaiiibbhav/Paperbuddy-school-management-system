@@ -129,7 +129,7 @@ export default function NotificationCenterPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_360px]">
         <GlassCard>
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-slate-200">Recipients</h3>
+            <h3 className="text-sm font-semibold text-zinc-200">Recipients</h3>
             <button onClick={toggleSelectAll} className="text-xs font-medium text-violet-400 hover:text-violet-300">
               {selectedIds.length === recipients.length && recipients.length > 0 ? 'Deselect all' : 'Select all'}
             </button>
@@ -145,18 +145,18 @@ export default function NotificationCenterPage() {
               {recipients.map(({ defaulter, student }) => (
                 <label
                   key={defaulter.id}
-                  className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 hover:bg-white/5"
+                  className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-2 transition-colors hover:border-zinc-700"
                 >
                   <span className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={selectedIds.includes(defaulter.studentId)}
                       onChange={() => toggleRecipient(defaulter.studentId)}
-                      className="h-4 w-4 rounded border-white/20 bg-white/5 accent-violet-500"
+                      className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 accent-violet-500"
                     />
-                    <span className="text-sm text-slate-200">{student.name}</span>
+                    <span className="text-sm text-zinc-200">{student.name}</span>
                   </span>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-zinc-400">
                     {formatCurrency(defaulter.amountDue)} · {defaulter.daysOverdue}d overdue
                   </span>
                 </label>
@@ -166,46 +166,46 @@ export default function NotificationCenterPage() {
         </GlassCard>
 
         <GlassCard>
-          <h3 className="mb-3 text-sm font-semibold text-slate-200">Template Editor</h3>
+          <h3 className="mb-3 text-sm font-semibold text-zinc-200">Template Editor</h3>
           <textarea
             value={template}
             onChange={(e) => setTemplate(e.target.value)}
             rows={6}
-            className="w-full rounded-lg border border-white/10 bg-white/5 p-3 text-sm text-slate-200 outline-none focus:ring-1 focus:ring-violet-500"
+            className="w-full rounded-lg border border-zinc-800 bg-zinc-900 p-3 text-sm text-zinc-200 outline-none focus:ring-1 focus:ring-violet-500"
           />
-          <p className="mt-2 text-xs text-slate-500">
-            Variables: <code className="text-slate-400">{'{{student_name}}'}</code>{' '}
-            <code className="text-slate-400">{'{{amount_due}}'}</code>{' '}
-            <code className="text-slate-400">{'{{due_date}}'}</code>{' '}
-            <code className="text-slate-400">{'{{payment_link}}'}</code>
+          <p className="mt-2 text-xs text-zinc-400">
+            Variables: <code className="text-zinc-400">{'{{student_name}}'}</code>{' '}
+            <code className="text-zinc-400">{'{{amount_due}}'}</code>{' '}
+            <code className="text-zinc-400">{'{{due_date}}'}</code>{' '}
+            <code className="text-zinc-400">{'{{payment_link}}'}</code>
           </p>
         </GlassCard>
       </div>
 
       <GlassCard className="mt-4">
-        <h3 className="mb-3 text-sm font-semibold text-slate-200">Message Log</h3>
+        <h3 className="mb-3 text-sm font-semibold text-zinc-200">Message Log</h3>
         {logs.length === 0 ? (
           <EmptyState title="No messages sent yet" description="Select recipients above and send your first reminder." />
         ) : (
           <div className="max-h-[420px] overflow-y-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/10 hover:bg-transparent">
-                  <TableHead className="text-slate-400">Recipient</TableHead>
-                  <TableHead className="text-slate-400">Type</TableHead>
-                  <TableHead className="text-slate-400">Status</TableHead>
-                  <TableHead className="text-slate-400">Time</TableHead>
+                <TableRow className="border-zinc-800 hover:bg-transparent">
+                  <TableHead className="text-zinc-400">Recipient</TableHead>
+                  <TableHead className="text-zinc-400">Type</TableHead>
+                  <TableHead className="text-zinc-400">Status</TableHead>
+                  <TableHead className="text-zinc-400">Time</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {logs.map((log) => (
-                  <TableRow key={log.id} className="border-white/10">
-                    <TableCell className="text-slate-200">{log.recipient}</TableCell>
-                    <TableCell className="text-slate-400">{log.messageType.replace('_', ' ')}</TableCell>
+                  <TableRow key={log.id} className="border-zinc-800">
+                    <TableCell className="text-zinc-200">{log.recipient}</TableCell>
+                    <TableCell className="text-zinc-400">{log.messageType.replace('_', ' ')}</TableCell>
                     <TableCell>
                       <WhatsAppStatusBadge status={log.status} />
                     </TableCell>
-                    <TableCell className="text-slate-400">{formatDate(log.timestamp)}</TableCell>
+                    <TableCell className="text-zinc-400">{formatDate(log.timestamp)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -215,15 +215,15 @@ export default function NotificationCenterPage() {
       </GlassCard>
 
       <Sheet open={previewOpen} onOpenChange={setPreviewOpen}>
-        <SheetContent side="right" className="w-[380px] border-white/10 bg-[#0B0F19] sm:w-[420px]">
+        <SheetContent side="right" className="w-[380px] border-l border-zinc-800 bg-zinc-950 sm:w-[420px]">
           <SheetHeader>
-            <SheetTitle className="text-slate-100">Message Preview</SheetTitle>
+            <SheetTitle className="text-zinc-100">Message Preview</SheetTitle>
           </SheetHeader>
           <div className="mt-4 space-y-3 overflow-y-auto px-1">
             {selectedIds.map((studentId) => (
-              <div key={studentId} className="rounded-xl border border-white/10 bg-white/5 p-3">
-                <p className="mb-1 text-xs font-semibold text-slate-400">{studentById.get(studentId)?.name}</p>
-                <p className="text-sm text-slate-200">{previewFor(studentId)}</p>
+              <div key={studentId} className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
+                <p className="mb-1 text-xs font-semibold text-zinc-400">{studentById.get(studentId)?.name}</p>
+                <p className="text-sm text-zinc-200">{previewFor(studentId)}</p>
               </div>
             ))}
           </div>

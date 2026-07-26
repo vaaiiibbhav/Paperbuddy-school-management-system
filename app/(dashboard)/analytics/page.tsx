@@ -105,14 +105,14 @@ export default function AnalyticsPage() {
 
       <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="xl:col-span-2">
-          <CollectionTrendChart monthlyTrend={analytics?.monthlyTrend ?? []} />
+          <CollectionTrendChart monthlyTrend={analytics?.monthlyTrend ?? []} isLoading={isLoading} />
         </div>
-        <FeeDistributionChart feeCategoryDistribution={analytics?.feeCategoryDistribution ?? []} />
+        <FeeDistributionChart feeCategoryDistribution={analytics?.feeCategoryDistribution ?? []} isLoading={isLoading} />
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="xl:col-span-2">
-          <PaymentMethodBarChart paymentMethodBreakdown={analytics?.paymentMethodBreakdown ?? []} />
+          <PaymentMethodBarChart paymentMethodBreakdown={analytics?.paymentMethodBreakdown ?? []} isLoading={isLoading} />
         </div>
         <AIInsightCard assessments={assessments} />
       </div>

@@ -11,15 +11,15 @@ interface SubjectPerformanceChartProps {
 export function SubjectPerformanceChart({ data }: SubjectPerformanceChartProps) {
   return (
     <GlassCard>
-      <h3 className="mb-4 text-sm font-semibold text-slate-200">Average Score by Subject</h3>
+      <h3 className="mb-4 text-sm font-semibold text-zinc-100">Average Score by Subject</h3>
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" horizontal={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#27272a" horizontal={false} />
             <XAxis
               type="number"
               domain={[0, 100]}
-              stroke="rgba(148,163,184,0.6)"
+              stroke="#71717a"
               fontSize={12}
               tickLine={false}
               axisLine={false}
@@ -28,16 +28,16 @@ export function SubjectPerformanceChart({ data }: SubjectPerformanceChartProps) 
             <YAxis
               type="category"
               dataKey="subject"
-              stroke="rgba(148,163,184,0.6)"
+              stroke="#71717a"
               fontSize={12}
               tickLine={false}
               axisLine={false}
               width={110}
             />
             <Tooltip
-              contentStyle={{ background: '#0B0F19', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8 }}
+              contentStyle={{ background: '#18181b', border: '1px solid #27272a', borderRadius: 8, padding: '10px', fontSize: 12, color: '#f4f4f5' }}
               formatter={(value) => (typeof value === 'number' ? [`${value}%`, 'Average score'] : ['', ''])}
-              cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+              cursor={{ fill: 'rgba(255,255,255,0.06)' }}
             />
             <Bar dataKey="averageScore" fill="#22d3ee" radius={[0, 6, 6, 0]} />
           </BarChart>

@@ -46,26 +46,26 @@ export function TransactionLog({ transactions }: TransactionLogProps) {
           <Download className="h-3.5 w-3.5" /> Export Receipts CSV
         </Button>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+      <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-white/[0.02]">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/10 hover:bg-transparent">
-              <TableHead className="text-slate-400">Student</TableHead>
-              <TableHead className="text-slate-400">Mode</TableHead>
-              <TableHead className="text-slate-400">Amount</TableHead>
-              <TableHead className="text-slate-400">Date</TableHead>
-              <TableHead className="text-slate-400">Receipt</TableHead>
+            <TableRow className="border-zinc-800 hover:bg-transparent">
+              <TableHead className="text-zinc-400">Student</TableHead>
+              <TableHead className="text-zinc-400">Mode</TableHead>
+              <TableHead className="text-zinc-400">Amount</TableHead>
+              <TableHead className="text-zinc-400">Date</TableHead>
+              <TableHead className="text-zinc-400">Receipt</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {transactions.slice(0, 20).map((txn) => {
               const student = students.find((s) => s.id === txn.studentId)
               return (
-                <TableRow key={txn.id} className="border-white/5">
-                  <TableCell className="text-slate-200">{student?.name ?? 'Unknown'}</TableCell>
+                <TableRow key={txn.id} className="border-zinc-800/50">
+                  <TableCell className="text-zinc-200">{student?.name ?? 'Unknown'}</TableCell>
                   <TableCell><StatusBadge label={MODE_LABEL[txn.mode]} tone="info" /></TableCell>
-                  <TableCell className="text-slate-200">{formatCurrency(txn.amount)}</TableCell>
-                  <TableCell className="text-slate-400">{formatDate(txn.date)}</TableCell>
+                  <TableCell className="text-zinc-200">{formatCurrency(txn.amount)}</TableCell>
+                  <TableCell className="text-zinc-400">{formatDate(txn.date)}</TableCell>
                   <TableCell>
                     <Button variant="ghost" size="sm" onClick={() => setSelected(txn)}>
                       {txn.receiptId}

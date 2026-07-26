@@ -65,13 +65,13 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
   return (
     <GlassCard>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-slate-200">Defaulter Risk Table</h3>
+        <h3 className="text-sm font-semibold text-zinc-200">Defaulter Risk Table</h3>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleExport} disabled={filtered.length === 0} className="gap-1.5">
             <Download className="h-3.5 w-3.5" /> Export CSV
           </Button>
           <Select value={riskFilter} onValueChange={(v) => setRiskFilter(v as RiskLevel | 'all')}>
-            <SelectTrigger className="w-[130px] border-white/10 bg-white/5 text-slate-200">
+            <SelectTrigger className="w-[130px] border-zinc-800 bg-zinc-800/50 text-zinc-200">
               <SelectValue placeholder="Risk Level" />
             </SelectTrigger>
             <SelectContent>
@@ -83,7 +83,7 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
           </Select>
 
           <Select value={classFilter} onValueChange={setClassFilter}>
-            <SelectTrigger className="w-[140px] border-white/10 bg-white/5 text-slate-200">
+            <SelectTrigger className="w-[140px] border-zinc-800 bg-zinc-800/50 text-zinc-200">
               <SelectValue placeholder="Class" />
             </SelectTrigger>
             <SelectContent>
@@ -97,7 +97,7 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
           </Select>
 
           <Select value={feeTypeFilter} onValueChange={(v) => setFeeTypeFilter(v as FeeType | 'all')}>
-            <SelectTrigger className="w-[140px] border-white/10 bg-white/5 text-slate-200">
+            <SelectTrigger className="w-[140px] border-zinc-800 bg-zinc-800/50 text-zinc-200">
               <SelectValue placeholder="Fee Category" />
             </SelectTrigger>
             <SelectContent>
@@ -117,14 +117,14 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
         <div className="max-h-[420px] overflow-y-auto">
           <Table>
             <TableHeader>
-              <TableRow className="border-white/10 hover:bg-transparent">
-                <TableHead className="text-slate-400">Student</TableHead>
-                <TableHead className="text-slate-400">Class</TableHead>
-                <TableHead className="text-slate-400">Fee Category</TableHead>
-                <TableHead className="text-slate-400">Outstanding</TableHead>
-                <TableHead className="text-slate-400">Days Overdue</TableHead>
-                <TableHead className="text-slate-400">Risk</TableHead>
-                <TableHead className="text-slate-400">Recommendation</TableHead>
+              <TableRow className="border-zinc-800 hover:bg-transparent">
+                <TableHead className="text-zinc-400">Student</TableHead>
+                <TableHead className="text-zinc-400">Class</TableHead>
+                <TableHead className="text-zinc-400">Fee Category</TableHead>
+                <TableHead className="text-zinc-400">Outstanding</TableHead>
+                <TableHead className="text-zinc-400">Days Overdue</TableHead>
+                <TableHead className="text-zinc-400">Risk</TableHead>
+                <TableHead className="text-zinc-400">Recommendation</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -132,18 +132,18 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
                 const student = studentById.get(a.studentId)
                 const schoolClass = student ? classById.get(student.classId) : undefined
                 return (
-                  <TableRow key={a.id} className="border-white/10">
-                    <TableCell className="text-slate-200">{student?.name ?? 'Unknown student'}</TableCell>
-                    <TableCell className="text-slate-400">
+                  <TableRow key={a.id} className="border-zinc-800">
+                    <TableCell className="text-zinc-200">{student?.name ?? 'Unknown student'}</TableCell>
+                    <TableCell className="text-zinc-400">
                       {schoolClass ? `${schoolClass.name} - ${schoolClass.section}` : '—'}
                     </TableCell>
-                    <TableCell className="text-slate-400">{FEE_TYPE_LABEL[a.feeType]}</TableCell>
-                    <TableCell className="text-slate-200">{formatCurrency(a.outstandingAmount)}</TableCell>
-                    <TableCell className="text-slate-400">{a.daysOverdue}</TableCell>
+                    <TableCell className="text-zinc-400">{FEE_TYPE_LABEL[a.feeType]}</TableCell>
+                    <TableCell className="text-zinc-200">{formatCurrency(a.outstandingAmount)}</TableCell>
+                    <TableCell className="text-zinc-400">{a.daysOverdue}</TableCell>
                     <TableCell>
                       <StatusBadge label={a.riskLevel} tone={RISK_TONE[a.riskLevel]} />
                     </TableCell>
-                    <TableCell className="max-w-xs text-xs text-slate-400">{a.recommendation}</TableCell>
+                    <TableCell className="max-w-xs text-xs text-zinc-400">{a.recommendation}</TableCell>
                   </TableRow>
                 )
               })}

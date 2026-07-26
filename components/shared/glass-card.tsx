@@ -21,7 +21,7 @@ export function GlassCard({ children, className, glow = 'none' }: GlassCardProps
   return (
     <div
       className={cn(
-        'rounded-xl border border-white/10 bg-slate-900 p-5 transition-colors duration-200 hover:border-white/20',
+        'rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition-colors duration-200 hover:border-zinc-700',
         ACCENT_CLASSES[glow],
         className
       )}
