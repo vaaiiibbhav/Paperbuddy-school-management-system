@@ -8,8 +8,10 @@ import { MetricCard } from '@/components/analytics/metric-card'
 import { CollectionTrendChart } from '@/components/analytics/collection-trend-chart'
 import { FeeDistributionChart } from '@/components/analytics/fee-distribution-chart'
 import { PaymentMethodBarChart } from '@/components/analytics/payment-method-bar-chart'
+import { AIInsightCard } from '@/components/analytics/ai-insight-card'
 import { useFilterStore } from '@/lib/store/use-filter-store'
 import { useAnalyticsStore } from '@/lib/store/use-analytics-store'
+import { useRiskAssessmentStore } from '@/lib/store/use-risk-assessment-store'
 import { formatCurrency } from '@/lib/format'
 
 export default function AnalyticsPage() {
@@ -19,15 +21,24 @@ export default function AnalyticsPage() {
   const status = useAnalyticsStore((state) => state.status)
   const error = useAnalyticsStore((state) => state.error)
   const loadAnalytics = useAnalyticsStore((state) => state.loadAnalytics)
+  const assessments = useRiskAssessmentStore((state) => state.assessments)
+  const riskError = useRiskAssessmentStore((state) => state.error)
+  const riskStatus = useRiskAssessmentStore((state) => state.status)
+  const loadRiskAssessments = useRiskAssessmentStore((state) => state.loadRiskAssessments)
 
   useEffect(() => {
     if (!schoolId) return
     loadAnalytics(schoolId, classId).catch(() => {})
-  }, [schoolId, classId, loadAnalytics])
+    loadRiskAssessments(schoolId, classId).catch(() => {})
+  }, [schoolId, classId, loadAnalytics, loadRiskAssessments])
 
   useEffect(() => {
     if (status === 'error' && error) toast.error(error)
   }, [status, error])
+
+  useEffect(() => {
+    if (riskStatus === 'error' && riskError) toast.error(riskError)
+  }, [riskStatus, riskError])
 
   const isLoading = status === 'idle' || status === 'loading'
 
@@ -82,8 +93,11 @@ export default function AnalyticsPage() {
         <FeeDistributionChart feeCategoryDistribution={analytics?.feeCategoryDistribution ?? []} />
       </div>
 
-      <div className="mt-4">
-        <PaymentMethodBarChart paymentMethodBreakdown={analytics?.paymentMethodBreakdown ?? []} />
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <PaymentMethodBarChart paymentMethodBreakdown={analytics?.paymentMethodBreakdown ?? []} />
+        </div>
+        <AIInsightCard assessments={assessments} />
       </div>
     </div>
   )
