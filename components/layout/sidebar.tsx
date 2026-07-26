@@ -39,14 +39,21 @@ function SidebarContent({ collapsed }: { collapsed: boolean }) {
                     href={item.href}
                     className={cn(
                       'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                      active ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'
+                      active ? 'text-zinc-100' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'
                     )}
                   >
                     {active && (
-                      <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-violet-500" />
+                      <motion.span
+                        layoutId="sidebar-active-pill"
+                        className="absolute inset-0 rounded-lg bg-zinc-800"
+                        transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                      />
                     )}
-                    <item.icon className={cn('h-5 w-5 shrink-0', active && 'text-violet-400')} />
-                    {!collapsed && <span>{item.label}</span>}
+                    {active && (
+                      <span className="absolute left-0 top-1/2 z-10 h-5 w-1 -translate-y-1/2 rounded-r-full bg-violet-500" />
+                    )}
+                    <item.icon className={cn('relative z-10 h-5 w-5 shrink-0', active && 'text-violet-400')} />
+                    {!collapsed && <span className="relative z-10">{item.label}</span>}
                   </Link>
                 )
 
@@ -92,7 +99,7 @@ export function MobileSidebarTrigger() {
           <Menu className="h-5 w-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[260px] border-zinc-800 bg-[#18181b] p-0">
+      <SheetContent side="left" className="w-[260px] p-0">
         <SheetTitle className="sr-only">Navigation</SheetTitle>
         <SidebarContent collapsed={false} />
       </SheetContent>

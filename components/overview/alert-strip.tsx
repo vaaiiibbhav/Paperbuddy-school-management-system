@@ -12,11 +12,21 @@ interface AlertStripProps {
 }
 
 // Alerts only carry a high/medium severity today (no category field), so the
-// accent reflects severity rather than the amber/emerald/rose-by-topic
-// mapping a categorized alert feed would allow.
-const SEVERITY_STYLES: Record<Alert['severity'], { dot: string; icon: string }> = {
-  high: { dot: 'bg-rose-500', icon: 'text-rose-400' },
-  medium: { dot: 'bg-amber-500', icon: 'text-amber-400' },
+// tint reflects severity rather than the amber/emerald/rose-by-topic mapping
+// a categorized alert feed would allow.
+const SEVERITY_STYLES: Record<Alert['severity'], { dot: string; icon: string; container: string; text: string }> = {
+  high: {
+    dot: 'bg-rose-500',
+    icon: 'text-rose-400',
+    container: 'border-rose-500/20 bg-rose-500/10 hover:border-rose-500/30',
+    text: 'text-rose-200',
+  },
+  medium: {
+    dot: 'bg-amber-500',
+    icon: 'text-amber-400',
+    container: 'border-amber-500/20 bg-amber-500/10 hover:border-amber-500/30',
+    text: 'text-amber-200',
+  },
 }
 
 export function AlertStrip({ alerts }: AlertStripProps) {
@@ -39,12 +49,15 @@ export function AlertStrip({ alerts }: AlertStripProps) {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-              className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4 transition-all hover:border-zinc-700"
+              className={cn(
+                'flex items-center justify-between gap-3 rounded-xl border p-4 backdrop-blur-md transition-all',
+                style.container
+              )}
             >
               <span className="flex min-w-0 items-center gap-3">
                 <span className={cn('h-2 w-2 shrink-0 rounded-full', style.dot)} />
                 <AlertTriangle className={cn('h-4 w-4 shrink-0', style.icon)} />
-                <span className="truncate text-sm text-zinc-300">{alert.message}</span>
+                <span className={cn('line-clamp-2 text-sm sm:truncate', style.text)}>{alert.message}</span>
               </span>
               <button
                 aria-label={`Dismiss alert: ${alert.message}`}
@@ -53,9 +66,9 @@ export function AlertStrip({ alerts }: AlertStripProps) {
                     toast.error(err instanceof Error ? err.message : 'Failed to dismiss alert')
                   })
                 }}
-                className="shrink-0 text-zinc-500 opacity-70 transition-opacity hover:text-zinc-300 hover:opacity-100"
+                className="shrink-0 opacity-70 transition-opacity hover:opacity-100"
               >
-                <X className="h-4 w-4" />
+                <X className={cn('h-4 w-4', style.icon)} />
               </button>
             </motion.div>
           )

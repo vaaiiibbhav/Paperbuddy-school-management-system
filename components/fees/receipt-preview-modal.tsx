@@ -21,7 +21,7 @@ export function ReceiptPreviewModal({ transaction, onOpenChange }: ReceiptPrevie
 
   return (
     <Dialog open={!!transaction} onOpenChange={onOpenChange}>
-      <DialogContent className="border-zinc-800 bg-[#18181b] sm:max-w-sm">
+      <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-zinc-100">Payment Receipt</DialogTitle>
         </DialogHeader>

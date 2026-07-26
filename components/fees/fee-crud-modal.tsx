@@ -100,7 +100,7 @@ export function FeeCrudModal({ open, onOpenChange, fee }: FeeCrudModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-zinc-800 bg-[#18181b] sm:max-w-md">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-zinc-100">{fee ? 'Edit Fee Category' : 'Create Fee Category'}</DialogTitle>
         </DialogHeader>

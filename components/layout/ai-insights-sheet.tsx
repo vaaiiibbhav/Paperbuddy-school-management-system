@@ -35,7 +35,7 @@ export function AIInsightsSheet() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent side="right" className="w-[380px] border-l border-zinc-800 bg-zinc-950 sm:w-[420px]">
+      <SheetContent side="right" className="w-[380px] sm:w-[420px]">
         <SheetHeader>
           <SheetTitle className="text-zinc-100">AI Insights & Notifications</SheetTitle>
         </SheetHeader>

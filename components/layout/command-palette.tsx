@@ -74,7 +74,7 @@ export function CommandPalette() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-md gap-0 overflow-hidden border-zinc-800 bg-zinc-900 p-0 shadow-xl">
+      <DialogContent className="max-w-md gap-0 overflow-hidden p-0">
         <DialogTitle className="sr-only">Quick navigation</DialogTitle>
         <div className="flex items-center gap-2 border-b border-zinc-800 px-3 py-2.5">
           <Search className="h-4 w-4 shrink-0 text-zinc-500" />

@@ -143,7 +143,7 @@ export function DefaulterRiskTable({ assessments }: DefaulterRiskTableProps) {
                     <TableCell>
                       <StatusBadge label={a.riskLevel} tone={RISK_TONE[a.riskLevel]} />
                     </TableCell>
-                    <TableCell className="max-w-xs text-xs text-zinc-400">{a.recommendation}</TableCell>
+                    <TableCell className="max-w-xs whitespace-normal text-xs text-zinc-400">{a.recommendation}</TableCell>
                   </TableRow>
                 )
               })}

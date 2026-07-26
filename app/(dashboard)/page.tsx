@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { motion, type Variants } from 'motion/react'
 import { Wallet, AlertCircle, Percent, Bell, CalendarCheck, GraduationCap } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/shared/page-header'
@@ -36,6 +37,15 @@ export default function OverviewPage() {
       : undefined
   const [statsLoading, setStatsLoading] = useState(true)
 
+  const staggerContainer: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.06 } },
+  }
+  const staggerItem: Variants = {
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
+  }
+
   useEffect(() => {
     Promise.all([loadDefaulters(), loadAlerts()])
       .catch((err) => {
@@ -54,42 +64,68 @@ export default function OverviewPage() {
       <PageHeader title="Overview" description="Snapshot of fees, attendance, and alerts across your school." />
       <AlertStrip alerts={alerts} />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          label="Total Revenue MTD"
-          value={stats.revenueMTD}
-          icon={Wallet}
-          glow="emerald"
-          format={formatCurrency}
-          trend={revenueTrend}
-          isLoading={statsLoading}
-        />
-        <StatCard
-          label="Total Pending Fees"
-          value={stats.pendingFees}
-          icon={AlertCircle}
-          glow="amber"
-          format={formatCurrency}
-          isLoading={statsLoading}
-        />
-        <StatCard
-          label="Overall Attendance %"
-          value={stats.attendancePercent}
-          icon={Percent}
-          glow="cyan"
-          format={(v) => `${v.toFixed(1)}%`}
-          isLoading={statsLoading}
-        />
-        <StatCard label="Active Alerts" value={stats.activeAlertsCount} icon={Bell} glow="rose" isLoading={statsLoading} />
-      </div>
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        <motion.div variants={staggerItem}>
+          <StatCard
+            label="Total Revenue MTD"
+            value={stats.revenueMTD}
+            icon={Wallet}
+            glow="emerald"
+            format={formatCurrency}
+            trend={revenueTrend}
+            isLoading={statsLoading}
+          />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <StatCard
+            label="Total Pending Fees"
+            value={stats.pendingFees}
+            icon={AlertCircle}
+            glow="amber"
+            format={formatCurrency}
+            isLoading={statsLoading}
+          />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <StatCard
+            label="Overall Attendance %"
+            value={stats.attendancePercent}
+            icon={Percent}
+            glow="cyan"
+            format={(v) => `${v.toFixed(1)}%`}
+            isLoading={statsLoading}
+          />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <StatCard label="Active Alerts" value={stats.activeAlertsCount} icon={Bell} glow="rose" isLoading={statsLoading} />
+        </motion.div>
+      </motion.div>
 
       <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-zinc-400">Quick Navigation</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <QuickNavCard href="/fees" title="Fee Management" description="Manage fee categories, defaulters, and reconciliation." icon={Wallet} />
-        <QuickNavCard href="/attendance" title="Attendance" description="Track attendance trends and send alerts." icon={CalendarCheck} />
-        <QuickNavCard href="/academics" title="Academic Performance" description="Review scores and generate report cards." icon={GraduationCap} />
-        <QuickNavCard href="/fees" title="Defaulter Board" description="Jump straight to overdue fee tracking." icon={AlertCircle} />
-      </div>
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        <motion.div variants={staggerItem}>
+          <QuickNavCard href="/fees" title="Fee Management" description="Manage fee categories, defaulters, and reconciliation." icon={Wallet} />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <QuickNavCard href="/attendance" title="Attendance" description="Track attendance trends and send alerts." icon={CalendarCheck} />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <QuickNavCard href="/academics" title="Academic Performance" description="Review scores and generate report cards." icon={GraduationCap} />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <QuickNavCard href="/fees" title="Defaulter Board" description="Jump straight to overdue fee tracking." icon={AlertCircle} />
+        </motion.div>
+      </motion.div>
     </div>
   )
 }

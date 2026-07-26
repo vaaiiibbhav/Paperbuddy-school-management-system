@@ -215,7 +215,7 @@ export default function NotificationCenterPage() {
       </GlassCard>
 
       <Sheet open={previewOpen} onOpenChange={setPreviewOpen}>
-        <SheetContent side="right" className="w-[380px] border-l border-zinc-800 bg-zinc-950 sm:w-[420px]">
+        <SheetContent side="right" className="w-[380px] sm:w-[420px]">
           <SheetHeader>
             <SheetTitle className="text-zinc-100">Message Preview</SheetTitle>
           </SheetHeader>

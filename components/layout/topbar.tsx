@@ -31,18 +31,18 @@ export function Topbar() {
         <h1 className="truncate text-base font-semibold text-zinc-100 md:text-lg">{currentPage}</h1>
       </div>
 
-      <div className="hidden items-center gap-2 md:flex">
+      <div className="hidden items-center gap-2 xl:flex">
         <GlobalFilters />
       </div>
 
-      <div className="flex items-center gap-2 md:hidden">
+      <div className="flex items-center gap-2 xl:hidden">
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon" className="border-zinc-800 bg-zinc-800/50">
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="top" className="border-zinc-800 bg-[#18181b]">
+          <SheetContent side="top">
             <SheetHeader>
               <SheetTitle className="text-zinc-100">Filters</SheetTitle>
             </SheetHeader>
@@ -90,7 +90,7 @@ export function Topbar() {
               </Avatar>
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="border-zinc-800 bg-[#18181b]">
+          <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={handleLogout} className="gap-2 text-rose-400 focus:text-rose-300">
               <LogOut className="h-4 w-4" /> Log out
             </DropdownMenuItem>
