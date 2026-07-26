@@ -6,8 +6,8 @@ export async function GET() {
   const supabase = createServiceClient()
   const { data, error } = await supabase
     .from('whatsapp_logs')
-    .select('id, message_type, status, sent_at, students(name)')
-    .order('sent_at', { ascending: false })
+    .select('id, message_type, status, sent_at, created_at, students(name)')
+    .order('created_at', { ascending: false })
 
   if (error) {
     const { body, status } = toRouteError(error)
