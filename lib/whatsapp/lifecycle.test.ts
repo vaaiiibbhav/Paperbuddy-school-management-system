@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { simulateLifecycle } from './lifecycle'
+import { simulateLifecycle, shouldSendFail, shouldMarkRead } from './lifecycle'
 
 describe('simulateLifecycle', () => {
   const sentAt = new Date('2026-07-25T10:00:00.000Z')
@@ -24,5 +24,27 @@ describe('simulateLifecycle', () => {
     const a = simulateLifecycle(sentAt, () => 0.3)
     const b = simulateLifecycle(sentAt, () => 0.3)
     expect(a).toEqual(b)
+  })
+})
+
+describe('shouldSendFail', () => {
+  it('fails when the random draw is below 0.08', () => {
+    expect(shouldSendFail(() => 0.05)).toBe(true)
+  })
+
+  it('succeeds when the random draw is 0.08 or above', () => {
+    expect(shouldSendFail(() => 0.08)).toBe(false)
+    expect(shouldSendFail(() => 0.5)).toBe(false)
+  })
+})
+
+describe('shouldMarkRead', () => {
+  it('marks read when the random draw is below 0.7', () => {
+    expect(shouldMarkRead(() => 0.1)).toBe(true)
+  })
+
+  it('does not mark read when the random draw is 0.7 or above', () => {
+    expect(shouldMarkRead(() => 0.7)).toBe(false)
+    expect(shouldMarkRead(() => 0.9)).toBe(false)
   })
 })

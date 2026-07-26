@@ -13,9 +13,11 @@ import { cn } from '@/lib/utils'
 import type { WhatsAppLogEntry } from '@/lib/types'
 
 const STATUS_TONE: Record<string, string> = {
+  queued: 'border-white/20 bg-white/10 text-slate-300',
   sent: 'border-slate-400/30 bg-slate-400/10 text-slate-300',
   delivered: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300',
   read: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+  failed: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
 }
 
 export function AIInsightsSheet() {

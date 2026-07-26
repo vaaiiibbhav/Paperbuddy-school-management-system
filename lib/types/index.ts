@@ -2,7 +2,7 @@ export type FeeType = 'tuition' | 'transport' | 'late' | 'custom'
 export type FeeAppliesTo = 'all' | 'class' | 'student'
 export type PaymentMode = 'upi' | 'cash' | 'cheque'
 export type UrgencyTier = 'high' | 'medium' | 'low'
-export type WhatsAppStatus = 'sent' | 'delivered' | 'read'
+export type WhatsAppStatus = 'queued' | 'sent' | 'delivered' | 'read' | 'failed'
 export type WhatsAppMessageType = 'fee_reminder' | 'attendance_alert'
 
 export interface School {
