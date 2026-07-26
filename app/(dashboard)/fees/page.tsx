@@ -12,8 +12,10 @@ import { FeeCrudModal } from '@/components/fees/fee-crud-modal'
 import { DefaulterBoard } from '@/components/fees/defaulter-board'
 import { ReconciliationChart } from '@/components/fees/reconciliation-chart'
 import { TransactionLog } from '@/components/fees/transaction-log'
+import { DefaulterRiskTable } from '@/components/analytics/defaulter-risk-table'
 import { useFeeStore } from '@/lib/store/use-fee-store'
 import { useDefaulterStore } from '@/lib/store/use-defaulter-store'
+import { useRiskAssessmentStore } from '@/lib/store/use-risk-assessment-store'
 import { useFilterStore } from '@/lib/store/use-filter-store'
 import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { studentsInScope } from '@/lib/selectors/overview-stats'
@@ -25,6 +27,8 @@ export default function FeeManagementPage() {
   const loadFees = useFeeStore((state) => state.loadFees)
   const defaulters = useDefaulterStore((state) => state.defaulters)
   const loadDefaulters = useDefaulterStore((state) => state.loadDefaulters)
+  const assessments = useRiskAssessmentStore((state) => state.assessments)
+  const loadRiskAssessments = useRiskAssessmentStore((state) => state.loadRiskAssessments)
   const schoolId = useFilterStore((state) => state.schoolId)
   const classId = useFilterStore((state) => state.classId)
   const students = useReferenceDataStore((state) => state.students)
@@ -46,12 +50,23 @@ export default function FeeManagementPage() {
     () => transactions.filter((txn) => scopedStudentIds.has(txn.studentId)),
     [scopedStudentIds]
   )
+  const scopedAssessments = useMemo(
+    () => assessments.filter((assessment) => scopedStudentIds.has(assessment.studentId)),
+    [assessments, scopedStudentIds]
+  )
 
   useEffect(() => {
     Promise.all([loadFees(), loadDefaulters()]).catch((err) => {
       toast.error(err instanceof Error ? err.message : 'Failed to load fee data')
     })
   }, [loadFees, loadDefaulters])
+
+  useEffect(() => {
+    if (!schoolId) return
+    loadRiskAssessments(schoolId, classId).catch((err) => {
+      toast.error(err instanceof Error ? err.message : 'Failed to load risk assessments')
+    })
+  }, [schoolId, classId, loadRiskAssessments])
 
   function openCreateModal() {
     setEditingFee(null)
@@ -88,6 +103,7 @@ export default function FeeManagementPage() {
         <TabsList className="bg-white/5">
           <TabsTrigger value="categories">Fee Categories</TabsTrigger>
           <TabsTrigger value="defaulters">Defaulter Board</TabsTrigger>
+          <TabsTrigger value="risk">Risk Assessment</TabsTrigger>
           <TabsTrigger value="reconciliation">Reconciliation</TabsTrigger>
         </TabsList>
 
@@ -109,6 +125,10 @@ export default function FeeManagementPage() {
 
         <TabsContent value="defaulters" className="mt-4">
           <DefaulterBoard defaulters={scopedDefaulters} />
+        </TabsContent>
+
+        <TabsContent value="risk" className="mt-4">
+          <DefaulterRiskTable assessments={scopedAssessments} />
         </TabsContent>
 
         <TabsContent value="reconciliation" className="mt-4 space-y-4">
