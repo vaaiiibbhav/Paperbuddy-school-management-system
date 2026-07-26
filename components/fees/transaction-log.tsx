@@ -1,13 +1,15 @@
 'use client'
 
-import { useState } from 'react'
-import { ReceiptText } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ReceiptText, Download } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { StatusBadge } from '@/components/shared/status-badge'
 import { EmptyState } from '@/components/shared/empty-state'
 import { Button } from '@/components/ui/button'
 import { useReferenceDataStore } from '@/lib/store/use-reference-data-store'
 import { formatCurrency, formatDate } from '@/lib/format'
+import { downloadCsv } from '@/lib/export/csv'
+import { buildReceiptExportRows, receiptsToCsv } from '@/lib/export/receipts-export'
 import type { Transaction, PaymentMode } from '@/lib/types'
 import { ReceiptPreviewModal } from './receipt-preview-modal'
 
@@ -20,6 +22,12 @@ interface TransactionLogProps {
 export function TransactionLog({ transactions }: TransactionLogProps) {
   const students = useReferenceDataStore((state) => state.students)
   const [selected, setSelected] = useState<Transaction | null>(null)
+  const studentById = useMemo(() => new Map(students.map((s) => [s.id, s])), [students])
+
+  function handleExport() {
+    const rows = buildReceiptExportRows(transactions, studentById)
+    downloadCsv(`receipts-${new Date().toISOString().slice(0, 10)}.csv`, receiptsToCsv(rows))
+  }
 
   if (transactions.length === 0) {
     return (
@@ -33,6 +41,11 @@ export function TransactionLog({ transactions }: TransactionLogProps) {
 
   return (
     <>
+      <div className="mb-3 flex justify-end">
+        <Button variant="outline" size="sm" onClick={handleExport} className="gap-1.5">
+          <Download className="h-3.5 w-3.5" /> Export Receipts CSV
+        </Button>
+      </div>
       <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
         <Table>
           <TableHeader>

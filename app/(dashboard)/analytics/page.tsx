@@ -2,17 +2,20 @@
 
 import { useEffect } from 'react'
 import { toast } from 'sonner'
-import { Wallet, AlertCircle, Percent, TrendingUp } from 'lucide-react'
+import { Wallet, AlertCircle, Percent, TrendingUp, Download } from 'lucide-react'
 import { PageHeader } from '@/components/shared/page-header'
 import { MetricCard } from '@/components/analytics/metric-card'
 import { CollectionTrendChart } from '@/components/analytics/collection-trend-chart'
 import { FeeDistributionChart } from '@/components/analytics/fee-distribution-chart'
 import { PaymentMethodBarChart } from '@/components/analytics/payment-method-bar-chart'
 import { AIInsightCard } from '@/components/analytics/ai-insight-card'
+import { Button } from '@/components/ui/button'
 import { useFilterStore } from '@/lib/store/use-filter-store'
 import { useAnalyticsStore } from '@/lib/store/use-analytics-store'
 import { useRiskAssessmentStore } from '@/lib/store/use-risk-assessment-store'
 import { formatCurrency } from '@/lib/format'
+import { downloadCsv } from '@/lib/export/csv'
+import { buildCollectionSummaryRows, collectionSummaryToCsv } from '@/lib/export/collection-summary-export'
 
 export default function AnalyticsPage() {
   const schoolId = useFilterStore((state) => state.schoolId)
@@ -42,9 +45,23 @@ export default function AnalyticsPage() {
 
   const isLoading = status === 'idle' || status === 'loading'
 
+  function handleExportSummary() {
+    if (!analytics) return
+    const rows = buildCollectionSummaryRows(analytics.monthlyTrend)
+    downloadCsv(`monthly-collection-summary-${new Date().toISOString().slice(0, 10)}.csv`, collectionSummaryToCsv(rows))
+  }
+
   return (
     <div>
-      <PageHeader title="Analytics" description="Real-time fee collection performance for the selected school." />
+      <PageHeader
+        title="Analytics"
+        description="Real-time fee collection performance for the selected school."
+        actions={
+          <Button variant="outline" size="sm" onClick={handleExportSummary} disabled={!analytics} className="gap-1.5">
+            <Download className="h-3.5 w-3.5" /> Export Monthly Summary CSV
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
