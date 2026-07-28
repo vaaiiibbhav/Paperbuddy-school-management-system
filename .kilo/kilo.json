@@ -1,0 +1,6 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "plugin": [
+    "file:///C:/Hackathon/smart-fintech-solutions/.kilo/plugins/graphify.js"
+  ]
+}

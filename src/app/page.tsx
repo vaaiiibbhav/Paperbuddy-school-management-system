@@ -1,7 +1,5 @@
-export default function Home() {
-  return (
-    <main>
-      <h1>Smart FinTech Solutions</h1>
-    </main>
-  );
+import { redirectToRoleHome } from "@/lib/auth/session";
+
+export default async function Home() {
+  await redirectToRoleHome();
 }
